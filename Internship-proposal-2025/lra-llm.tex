@@ -1,0 +1,56 @@
+\documentclass[a4paper,12pt]{article}
+
+\usepackage[margin=1in,footskip=0.25in]{geometry}
+\usepackage{hyperref}
+%\usepackage{url}
+%opening
+%%\title{Parallel Tensor Decompositions for Data Analytics}
+%%\author{}
+\date{}
+\pagenumbering{gobble}
+\begin{document}
+%%\maketitle
+\noindent\textbf{Internship subject}: \emph{Optimizing attention computations with compression strategies}\newline
+\textbf{Advisor}: Suraj Kumar and Loris Marchal\newline
+% and Bora Ucar\newline
+\textbf{Location}: ROMA team, Inria  \& ENS Lyon, France
+
+\section*{Context}
+
+
+Large language models (LLMs) have now become popular for meaningful text generations and solving challenging problems. Computing attention is one of the main bottlenecks of current LLMs. Attention computation cost increases quadratically with sequence length. Therefore, it is important to design strategies that minimizes the amount of operations.
+
+Low-rank approximation is a promising technique to reduce parameter sizes by representing a large object with multiple smaller objects~\cite{qin2026learnablelowrankpolynomialsketch,pmlr-v306-wong26b}. It also enables one to reorder the sequence of computations to minimize the total number of operations. In certain scenarios, it improves the overall parallelization. The goal of this internship is to employ popular low-rank matrix and tensor approximation approaches to compute attention and study the quality of the outputs in terms of accuracy and compression. 
+
+
+
+Quantization maps values from a large set to a smaller set of discrete values. It allows one to represent a value with less number of bits and also speeds up associated operations~\cite{pmlr-v267-li25du}. The intern will also work on combining low-rank approximation and quantization to compute attention.   
+
+
+%~\cite{HKD-SIAM-2020}
+s
+\section*{Main Activities}
+
+We will perform the following activities:
+\begin{itemize}
+	\item Study low-rank approximations of popular open source models and propose strategies to improve attention computation during inference
+	\item Obtain theoretical guarantees of the proposed strategies
+	\item Explore ways to combine quantization and low-rank approximation approaches for attention  
+\end{itemize}
+
+\section*{Skills}
+Familiarity with Linear Algebra or Machine Learning will be much appreciated. 
+
+\section*{Duration}
+\noindent
+Duration: 5-6 months\\
+Contact: Suraj Kumar (suraj.kumar@inria.fr)
+
+
+
+
+\bibliographystyle{plain}
+\footnotesize \bibliography{lra-llm}
+
+
+\end{document}
