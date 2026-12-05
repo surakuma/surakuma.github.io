@@ -10,7 +10,7 @@
 \pagenumbering{gobble}
 \begin{document}
 %%\maketitle
-\noindent\textbf{Internship subject}: \emph{Optimizing attention computations with compression strategies}\newline
+\noindent\textbf{Internship subject}: \emph{Efficient attention computation with compression strategies}\newline
 \textbf{Advisor}: Suraj Kumar and Loris Marchal\newline
 % and Bora Ucar\newline
 \textbf{Location}: ROMA team, Inria  \& ENS Lyon, France
@@ -18,28 +18,29 @@
 \section*{Context}
 
 
-Large language models (LLMs) have now become popular for meaningful text generations and solving challenging problems. Computing attention is one of the main bottlenecks of current LLMs. Attention computation cost increases quadratically with sequence length. Therefore, it is important to design strategies that minimizes the amount of operations.
+Large language models (LLMs) have now become popular for meaningful text generation and solving challenging problems. Computing attention is one of the main bottlenecks of current LLMs. Attention computation cost increases quadratically with the sequence length. Therefore, developing efficient strategies to reduce this cost is of great importance.
 
-Low-rank approximation is a promising technique to reduce parameter sizes by representing a large object with multiple smaller objects~\cite{qin2026learnablelowrankpolynomialsketch,pmlr-v306-wong26b}. It also enables one to reorder the sequence of computations to minimize the total number of operations. In certain scenarios, it improves the overall parallelization. The goal of this internship is to employ popular low-rank matrix and tensor approximation approaches to compute attention and study the quality of the outputs in terms of accuracy and compression. 
+Low-rank approximation is a promising technique for reducing the number of parameters by representing a large object using multiple smaller objects~\cite{qin2026learnablelowrankpolynomialsketch,pmlr-v306-wong26b}. It also enables one to reorder the sequence of computations to minimize the overall cost.
+The goal of this internship is to employ popular low-rank matrix and tensor approximation approaches for efficient attention computation and investigate the quality of the approximations in terms of accuracy and compression. 
 
 
 
-Quantization maps values from a large set to a smaller set of discrete values. It allows one to represent a value with less number of bits and also speeds up associated operations~\cite{pmlr-v267-li25du}. The intern will also work on combining low-rank approximation and quantization to compute attention.   
-
+Quantization is another promising technique that maps values from a large set to a smaller set of discrete values. This allows one to represent a value with fewer bits and also accelerates the associated operations~\cite{pmlr-v267-li25du}. The intern will also explore combining low-rank approximation and quantization techniques for attention computation.
+%In certain scenarios, it improves the level of parallelization. 
 
 %~\cite{HKD-SIAM-2020}
-s
+
 \section*{Main Activities}
 
-We will perform the following activities:
+We will focus on the following activities:
 \begin{itemize}
 	\item Study low-rank approximations of popular open source models and propose strategies to improve attention computation during inference
-	\item Obtain theoretical guarantees of the proposed strategies
-	\item Explore ways to combine quantization and low-rank approximation approaches for attention  
+	\item Establish theoretical guarantees of the proposed strategies
+	\item Explore ways to combine quantization and low-rank approximation approaches for efficient attention computation  
 \end{itemize}
 
-\section*{Skills}
-Familiarity with Linear Algebra or Machine Learning will be much appreciated. 
+%\section*{Skills}
+%Familiarity with Linear Algebra or Machine Learning will be much appreciated. 
 
 \section*{Duration}
 \noindent
@@ -47,7 +48,8 @@ Duration: 5-6 months\\
 Contact: Suraj Kumar (suraj.kumar@inria.fr)
 
 
-
+%\footnotesize
+%\tiny
 
 \bibliographystyle{plain}
 \footnotesize \bibliography{lra-llm}
