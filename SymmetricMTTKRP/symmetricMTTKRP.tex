@@ -400,7 +400,15 @@ A parallel atomic symmetric MTTKRP algorithm computes each \emph{\arraymul} on o
 
 \subsection{Computation Model}
 \label{sec:model}
-We use the $\alpha-\beta-\gamma$ computation model \cite{Thakur:CollectiveCommunications:2005,Chan:CollectiveCommunications:2007} on $P$ processor. Each processor operates with data of its local memory. It performs communication to access data residing on other processor's local memory. We assume that the network is fully connected and bi-directional, and each processor can send and receive at most one message at a time. Communication refers to send and receive operations performed by processors. Communication cost depends on the number of messages (latency cost) and the volume of communication (bandwidth cost). For large messages, usually the bandwidth cost dominates latency cost. Therefore, we mainly focus on bandwidth cost in this work. The communication cost of an algorithm is defined as the cost along the critical path.      
+We use the $\alpha-\beta-\gamma$ computation model \cite{Thakur:CollectiveCommunications:2005,Chan:CollectiveCommunications:2007} on $P$ processor. Each processor operates with data of its local memory. It performs communication to access data residing on other processor's local memory. We assume that the network is fully connected and bi-directional, and each processor can send and receive at most one message at a time. Communication refers to send and receive operations performed by processors. Communication cost depends on the number of messages (latency cost) and the volume of communication (bandwidth cost). For large messages, usually the bandwidth cost dominates latency cost. Therefore, we mainly focus on bandwidth cost in this work. The communication cost of an algorithm is defined as the cost along the critical path.
+
+\todo[inline]{SK: add information precisely.}
+%Our parallel algorithms in \cref{sec:memIndepAlgorithms} use \Call{All-to-All}{} and \Call{Reduce-Scatter}{} collectives to perform communication between processors.
+%As pairwise exchange algorithms have optimal bandwidth costs, we assume that they are used for both collectives.
+%The latency cost is $P-1$ when either collective is being performed on $P$ processors.
+%The bandwidth cost of either collective is $\left(1-\frac{1}{P}\right)n$, where $n$ is the number of words on each processor both before and after an \Call{All-to-All}{} collective or before a \Call{Reduce-Scatter}{} collective.
+%Each processor also performs $\left(1-\frac{1}{P}\right)n$ computations for \Call{Reduce-Scatter}{}.
+%We refer the reader to \cite{Thakur:CollectiveCommunications:2005,Chan:CollectiveCommunications:2007,BCKUW97} for the derivation of the costs of each collective.     
 
 
 \section{Fundamental Results}
@@ -567,6 +575,8 @@ We now extend \Cref{lem:simplifiedHBL}  for a symmetric set of points correspond
 		\node[align=left,below,scale=1.5] at (12.5, -0.6) {$x_1^*=\frac{2^{4/5}}{3} (\frac{n(n-1)(n-2)R}{P})^{3/5}$\\ $x_2^*=\frac{3x_1^*}{4}$};
 		\end{tikzpicture}
 	\end{center}
+
+
 %	\begin{center}
 %		\begin{tikzpicture}[scale=0.5, every node/.style={transform shape}]
 %		\draw [->, thick] (-0.1,0) -- (16,0) node [below right,pastelgreen,scale=2] {$P$};
@@ -631,7 +641,11 @@ We now extend \Cref{lem:simplifiedHBL}  for a symmetric set of points correspond
 
 \section{Parallel Algorithms}
 \label{sec:algorithms}
-We present three algorithms whose communication costs exactly match the leading order terms of the lower bounds of \Cref{sec:lb:symmMTTKRP}. We call the algorithms 1D, 3D, or 4D based on the number of dimensions of the iteration space that are partitioned. A 1D algorithm partitions the computation only in the dimension of size $r$ with a 1D processor grid. Similarly, a 3D algorithm partitions the computation in all dimensions of $n$ using a 3D processor grid. A 4D algorithm partitions all dimensions using a 4D processor grid, and employs the corresponding 3D algorithm multiple times for different subsets of the $r$ dimension. We select the algorithm and processor grid based on the relative sizes of $n$, $r$, and $P$ to attain communication optimality. In all our algorithms, each processor stores roughly $1/P$th of each input at the beginning of the computation and $1/P$th of the output at the end. Each algorithm works with a chunk of contiguous elements to maximize local data reuse.   
+We present three algorithms whose communication costs exactly match the leading order terms of the lower bounds of \Cref{sec:lb:symmMTTKRP}. We call the algorithms 1D, 3D, or 4D based on the number of dimensions of the iteration space that are partitioned. A 1D algorithm partitions the computation only in the dimension of size $r$ with a 1D processor grid. Similarly, a 3D algorithm partitions the computation in all dimensions of $n$ using a 3D processor grid. A 4D algorithm partitions all dimensions using a 4D processor grid, and employs the corresponding 3D algorithm multiple times for different subsets of the $r$ dimension. We select the algorithm and processor grid based on the relative sizes of $n$, $r$, and $P$ to achieve communication optimality. In all our algorithms, each processor stores roughly $1/P$th of each input at the beginning of the computation and $1/P$th of the output at the end. Each algorithm works with a chunk of contiguous elements to maximize local data reuse.   
+
+
+
+
 
 
 %In this section, we present three families of parallel algorithms where the communication costs
@@ -694,6 +708,25 @@ We present three algorithms whose communication costs exactly match the leading 
 
 \subsection{1D Parallel Algorithms}
 \label{sec:algorithms:1d}
+
+A 1D algorithm is optimal when $R$ is relatively large and $P$ is small. We present our algorithm in \Cref{alg:1Dmttkrp}. The algorithm partitions the computation along the dimension $R$. So, only the input symmetric tensor is communicated and each processor works with the full tensor and its share of the factor matrix. The conditions for a 1D algorithm to be optimal are $\frac{(n-1)(n-2)}{2^3} \leq R \leq n^2$ and $P \leq \frac{2^3nR}{((n-1)(n-2))^{3/2}}$. 
+
+
+\subsubsection{Data Distribution and Algorithm}
+\label{sec:algorithms:1d:dataDistribution}
+The 1D algorithm requires that the input and output factor matrices are distributed in 1D block columns so that each processor owns $1/P$th of the columns of the factor matrices. The distribution of the lower tetrahedron of the symmetric tensor is arbitrary, but must be divided evenly among processors. We denote a processor rank by an index $\ell \in \Pi$, where $0\leq \ell < P$. We assume that $P$ divides $R$ evenly. $\M{U}_{*\ell}$ and $\M{V}_{*\ell}$ are  column blocks of dimensions $n \times (R/P)$. We denote the portion of the lower tetrahedron of $\T{X}$ owned by processor $\ell$ at the start of the computation by $\T{X}^{(\ell)}$. Each processor performs an \Call{All-Gather}{} collective to obtain the full symmetric tensor. It then performs the local symmetric MTTKRP computation with its share of the input factor matrix ($\M{U}_{*\ell}$) and produces its share of the output factor matrix ($\M{V}_{*\ell}$).
+
+
+
+
+\subsubsection{Cost Analysis}
+\label{sec:algorithms:1d:costAnalysis}
+We recall that we use the $\alpha-\beta-\gamma$ computation model, where $\alpha$, $\beta$ and $\gamma$ represent the per-message latency cost, per-word bandwidth cost and per-operation arithmetic cost, respectively. The computation is performed in \Cref{line:1D:local-mttkrp}. The dimensions of $\M{U}_{*\ell}$ are $n\times R/P$. Following the calculation of \Cref{alg:symmMTTKRP:symmetry}, each processor performs a total of $\frac{n^2(n+1)R}{2P}$ \emph{\arraymul} operations. The communication is performed by the \Call{All-Gather}{} collective in \Cref{line:1Dmttkrp:all-gather}. The total number of entries in $\T{X}$ is $n(n+1)(n+2)/6$. As mentioned in \Cref{sec:model}, we assume that pairwise exchange algorithms are used for the collectives. Thus, the total communication cost of the algorithm is 
+$$\alpha \log_2(P) + \beta \frac{n(n+1)(n+2)}{6}\frac{P-1}{P}\text.$$ 
+
+\paragraph{Communication Optimality} When $\frac{(n-1)(n-2)}{2^3} \leq R \leq n^2$ and $P \leq \frac{2^3nR}{((n-1)(n-2))^{3/2}}$, we use the 1D algorithm (\Cref{alg:1Dmttkrp}). The bandwidth cost of the algorithm matches the leading term in the lower bound exactly.
+
+
 
 \begin{itemize}
 	\item 1D data distributions, optimality
