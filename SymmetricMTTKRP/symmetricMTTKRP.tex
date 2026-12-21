@@ -350,7 +350,7 @@ We present a direct way to perform symmetric MTTKRP in \Cref{alg:symmMTTKRP:naiv
 	\begin{algorithmic}
 		\Require $\T{X}\in \Real^{n\times n\times n}$ is a symmetric tensor and $\M{U}\in \Real^{n\times R}$ is a matrix.
 		\Ensure $\M{V}\in \Real^{n\times R}$ such that  $\M{V} = \M{X_{(1)}} (\M{U}\odot \M{U})$.
-		\State Initialize vector $\M{V}$ to $0$
+		\State Initialize matrix $\M{V}$ to $0$
 		\For{$i=1 \text{ to } n$}
 		\For{$j=1 \text{ to } n$}
 		\For{$k=1 \text{ to } n$}
@@ -745,7 +745,7 @@ $$\alpha \log_2(P) + \beta \frac{n(n+1)(n+2)}{6}\frac{P-1}{P}\text.$$
 
 \subsection{3D Parallel Algorithms}
 \label{sec:algorithms:3d}
-When $1\leq R \leq \frac{(n-1)(n-2)}{2^3}  \text{ and } P\leq \frac{n(n-1)(n-2)}{(2^3 R)^{3/2}}$, the communication lower bounds of \Cref{sec:lb:symmMTTKRP} do not contain any terms from communicating the symmetric tensor, we design algorithms that only communicate entries from the vectors.
+When $1\leq R \leq \frac{(n-1)(n-2)}{2^3}  \text{ and } P\leq \frac{n(n-1)(n-2)}{(2^3 R)^{3/2}}$, the communication lower bounds of \Cref{sec:lb:symmMTTKRP} do not contain any terms from communicating the symmetric tensor, therefore we design algorithms that only communicate entries from the matrices.
 To do this, each processor begins the computation with a tetrahedral block of the symmetric tensor and performs all computations that involve elements of the block.
 Thus the number of processors $P$ must match the number of tetrahedral blocks produced by our blocking scheme of \Cref{sec:tbc}, and we assume that $P=q(q^2+1)$ for some prime power $q$.
 
@@ -758,7 +758,7 @@ Thus the number of processors $P$ must match the number of tetrahedral blocks pr
 \label{sec:dataDistributions}
 In order to partition the lower tetrahedron of a tensor with dimension $n$ using a Steiner $(q^2+1,q+1,3)$ system we follow Al Daas et al.~\cite{ABGKR23} and use a tetrahedral block of blocks.
 For the given $n$ and $P=q(q^2+1)$, we divide the indices  $\{1,\ldots,n\}$ into contiguous parts, each of length $b=n/(q^2+1)$.  
-Then we work with $b\times b\times b$ blocks of the symmetric tensor, and $b$ contiguous elements of the vector.
+Then we work with $b\times b\times b$ blocks of the symmetric tensor, and $b \times R$ row block of the matrix.
 If $q^2+1$ does not divide $n$, we can pad our tensor to dimension $n'$, where $n'$ is the smallest multiple of $q^2+1$ that is at least $n$, satisfying the divisibility condition and set $b=n'/(q^2+1)$.
 
 To simplify our presentation, we name different types of blocks from the symmetric tensor. As we only consider the blocks in the lower tetrahedron of $\T{A}$, all block indices satisfy $i\geq j\geq k$.
@@ -770,7 +770,7 @@ To simplify our presentation, we name different types of blocks from the symmetr
 \end{itemize}
 
 There are $(q^2+1)(q^2+2)(q^2+3)/6$ blocks in the lower tetrahedron of the symmetric tensor where $(q^2+1)q^2(q^2-1)/6$ blocks are off diagonal, $q^2(q^2+1)$ blocks are non-central diagonal and $q^2+1$ blocks are central diagonal.
-The Steiner system partitions the off diagonal blocks, but we need to assign the diagonal blocks to processors in a way that is compatible with the assignment of off diagonal blocks, specifically in a way that their computations do not require any vector elements that are not already required by the processor.
+The Steiner system partitions the off diagonal blocks, but we need to assign the diagonal blocks to processors in a way that is compatible with the assignment of off diagonal blocks, specifically in a way that their computations do not require any matrix elements that are not already required by the processor.
 
 
 Let $\{R_p\}$ be the set of subsets of $\{1,\ldots, q^2+1\}$ defined by the Steiner $(q^2+1,q+1,3)$ system, so $|R_p| = q+1$.
@@ -778,7 +778,7 @@ We let $N_p$ and $D_p$ represent a set of non-central diagonal blocks and a set 
 \Cref{tab:TBP-10-30} shows the assignment of all lower tetrahedral blocks of a symmetric tensor from the Steiner $(10,4,3)$ system. 
 We will work with this example throughout the text. 
 
-We first discuss the data distribution of the off-diagonal blocks of the symmetric tensor, followed by the data distribution of both vectors, and then the data distribution of the non-central and central diagonal blocks of the symmetric tensor.
+We first discuss the data distribution of the off-diagonal blocks of the symmetric tensor, followed by the data distribution of both matrices, and then the data distribution of the non-central and central diagonal blocks of the symmetric tensor.
 
 \begin{table}[t]
 	\begin{tabular}{|c|c|c|c|c|}
@@ -842,7 +842,7 @@ We first discuss the data distribution of the off-diagonal blocks of the symmetr
 	\end{tabular}
 	\caption{
 		Row block sets of tetrahedral block partition for $m=10$ and $P=30$. 
-		Row block $i$ of a vector is evenly distributed  among all processors of $Q_i$.
+		Row block $i$ of a matrix is evenly distributed  among all processors of $Q_i$.
 	} 
 	\label{tab:PRS-10-30}
 \end{table}
@@ -854,23 +854,24 @@ The blocks corresponding to indices of $TB_3(R_p)$ are assigned to processor $p$
 As $|R_p| = q+1$, processor $p$ has all $(q+1)q(q-1)/6$ off-diagonal blocks corresponding to $TB_3(R_p)$ at the beginning of the computation, and will perform all computations that require entries from these blocks. 
 For example, $R_3= \{1,2,6,10\}$ in \Cref{tab:TBP-10-30} indicates that processor $3$ has blocks $(6,2,1), (10,2,1), (10,6,1)$ and $(10,6,2)$ of the symmetric tensor and will perform all computation involving these blocks.
 
-\paragraph{Data distribution of both vectors} 
-We distribute row blocks of vectors $\V{x}$ and $\V{y}$ to be compatible with the data required by each processor. 
-By~\Cref{lem:countSubsetsContainElement}, each row block of the vectors is required on $q(q+1)$ processors, so we distribute the row block equally on these processors. 
+
+\paragraph{Data distribution of both matrices} 
+We distribute row blocks of matrices $\M{U}$ and $\M{V}$ to be compatible with the data required by each processor. 
+By~\Cref{lem:countSubsetsContainElement}, each row block of the matrices is required on $q(q+1)$ processors, so we distribute the row block equally on these processors. 
 We assume that $b=\frac{n}{q^2+1}\geq q(q+1)$ to ensure that we can divide each row block across all the processors that require it.
-\Cref{tab:PRS-10-30} shows which processors need a particular row block from each vector. 
-For example, row block $3$ from both vectors $\V{x}$ and $\V{y}$ is required by processors $1,5,6,7,13,14,15,21,22,23,24$ and $25$. 
-We use $Q_i$ to denote the set of processors that requires the $i$th block of each vector. 
+\Cref{tab:PRS-10-30} shows which processors need a particular row block from each matrix. 
+For example, row block $3$ from both matrices $\M{U}$ and $\M{V}$ is required by processors $1,5,6,7,13,14,15,21,22,23,24$ and $25$. 
+We use $Q_i$ to denote the set of processors that requires the $i$th row block of each matrix. 
 We obtain $\{Q_i\}$ by analyzing the sets $R_p$. 
 
-As each processor works with $q+1$ row blocks of each vector $\V{x}$ and $\V{y}$, each processor has $(q+1)\frac{b}{q(q+1)} = \frac{n}{P}$ elements of $\V{x}$ at the beginning of the computation and the same number of elements of $\V{y}$ at the end of the computation.
+As each processor works with $q+1$ row blocks of each matrix $\M{U}$ and $\M{V}$, each processor has $(q+1)\frac{b}{q(q+1)}R = \frac{nR}{P}$ elements of $\M{U}$ at the beginning of the computation and the same number of elements of $\M{V}$ at the end of the computation.
 
 \paragraph{Data distribution of non-central and central diagonal blocks}
 \label{sec:3d:assignment:diagonals}
 We first discuss the distribution of $q^2(q^2+1)$ non-central diagonal blocks of the symmetric tensor.
 We want to assign blocks to a processor in a compatible way with the off-diagonal blocks.
-Specifically we want to assign the non-central diagonal blocks in such a way that performing their associated computations only requires data from $\V{x}$ and $\V{y}$ that is already required to perform the computations associated with the off-diagonal blocks assigned to the processor.
-For example, processors $1,2,3$ and $4$ are the potential candidates for the block $(2,2,1)$ based on the sets $R_p$ defined in~\Cref{tab:TBP-10-30} as these processors already require the $1$st and $2$nd row blocks of both vectors. 
+Specifically we want to assign the non-central diagonal blocks in such a way that performing their associated computations only requires data from $\M{U}$ and $\M{V}$ that is already required to perform the computations associated with the off-diagonal blocks assigned to the processor.
+For example, processors $1,2,3$ and $4$ are the potential candidates for the block $(2,2,1)$ based on the sets $R_p$ defined in~\Cref{tab:TBP-10-30} as these processors already require the $1$st and $2$nd row blocks of both matrices. 
 We assign $q^2(q^2+1)/P = q$ blocks to each processor. 
 
 
@@ -903,7 +904,7 @@ To obtain $q$ disjoint matchings, we can use maximum cardinality matching algori
 
 
 \subparagraph{Data distribution of central diagonal blocks} 
-There are $q^2+1 < P$ central diagonal blocks, so we want to assign 1 central diagonal block to some processors in such a way that no additional data from the vectors $\V{x} $ and $\V{y}$ is required for the processor to perform the computations associated with the diagonal block.
+There are $q^2+1 < P$ central diagonal blocks, so we want to assign $1$ central diagonal block to some processors in such a way that no additional data from the matrices $\M{U}$ and $\M{V}$ is required for the processor to perform the computations associated with the diagonal block.
 To demonstrate that there exists such an assignment, we again apply Hall's Marriage Theorem this time to the graph $G(X,Y,E)$ where $X=\{1,\ldots,q^2+1\}$, $Y=\{1,\ldots,P\}$ and $e=\{(x,y):x\in R_y\}$.
 As $|R_p|=q+1$ for each $p$, therefore each element of $Y$ has $q+1$ edges. Each index appears in $q(q+1)$ sets $R_p$ by~\Cref{lem:countSubsetsContainElement}. Therefore, each element of $X$ has $q(q+1)$ edges. Thus for any $W\subseteq X$, $|N_G(W)| \geq \frac{q(q+1)}{(q+1)}|W|=q|W|$. By~\cref{thm:hall:graphformulation}, a matching can be found.
 Again to find the matching we can use a maximum cardinality matching algorithm.
@@ -913,12 +914,10 @@ As each processor owns $(q+1)q(q-1)/6$ off-diagonal blocks, $q$ non-central diag
 $$\frac{(q+1)q(q-1)}{6}b^3 + q\frac{b^2(b+1)}{2} + \frac{b(b+1)(b+2)}{6} \approx \frac{n^3}{6P}$$ 
 elements of the tensor.
 
-
-%%%%% TODO: dapt the above texts for Symmtric MTTKRP computations (vector with matrices)
-
+%% Done
 
 \subsubsection{Algorithm}
-\label{sec:algo:3d}
+\label{sec:algorithms:3d:pseudocode}
 
 
 Now we present our algorithm that attains the lower bound of \Cref{thm:memindeplb} matching the leading order constant exactly. It is outlined in \Cref{alg:3Dmttkrp}.
@@ -952,7 +951,7 @@ Now we present our algorithm that attains the lower bound of \Cref{thm:memindepl
 		\ForAll{$p' \in Q_i \backslash \{p\}$}
 		\State Store $\bar{\M{U}}_{p'}$ into $\M{U}_{i}$
 		\EndFor
-		\EndFor \label{line:mttkrp:stopcommx}
+		\EndFor \label{line:mttkrp:stopcommU}
 		\Statex\Comment{Perform local computations}
 		\State Initialize portions of row blocks of $\M{V}$ own by $p$ to $0$
 		\ForAll{$\T{X}[i][j][k] \in \T{X}_{{T}_{p}}$} \label{line:mttkrp:startcomp}
@@ -1002,37 +1001,40 @@ Now we present our algorithm that attains the lower bound of \Cref{thm:memindepl
 \end{algorithm}
 }
 
+%		\State $\M{V}_{i} = 2\M{X[i][j][k]_{(1)}} (\M{U}_{k} \odot \M{U}_{j}))$
+
 
 We use $\Pi$ to denote the set of all processors where $|\Pi|=P=q(q^2+1)$ for a prime power $q$.
-We use $\V{x}[i]$ to denote the $i$th row block of $\V{x}$, and $\T{A}[i][j][k]$ to denote the block of $\T{A}$ at index $(i,j,k)$.
-To perform the local computation, each processor $p$ must gather $q+1$ row blocks corresponding to the set $R_p$ for the vector $\V{x}$. 
-The processor owns only the $\V{x}[i]^{(p)}$ portion of the $\V{x}[i]$ row block for each $i\in R_p$, therefore it must communicate with the other processors in $Q_i$ to gather the full $\V{x}[i]$ block. 
-As any processor may communicate to at most $P-1$ processors, we expressed our communication pattern with a \Call{All-to-All}{} collective which is presented in \cref{line:sttvv:startcommx} to \cref{line:sttvv:stopcommx}. 
-Most of the pseudocode involves packing and unpacking of a temporary array $\bar{\V{x}}$ to organize the data for communication. 
-Each processor performs its share of local computations (ternary multiplications) in  \cref{line:sttvv:startcomp} to \cref{line:sttvv:stopcomp} to compute its partial contributions to $\V{y}$. 
-Then, each processor $p$ must share the partially computed $\V{y}[i]$ with the other processors in $Q_i$ to obtain the final $\V{y}[i]^{(p)}$ portion of $\V{y}[i]$ for each $i\in R_p$. 
-This communication pattern is also expressed with an \Call{All-to-All}{} collective, which is presented in \cref{line:sttvv:startcommy} to \cref{line:sttvv:stopcommy}. 
-Similar to the communication of $\V{x}$, a temporary array $\bar{\V{y}}$ is employed to pack and unpack the data for communication. 
-The processor $p$ sums all partial results in \cref{line:sttvv:reduceyi} to obtain the final $\V{y}[i]^{(p)}$. 
+We use $\M{U}_{i}$ to denote the $i$th row block of $\M{U}$, and $\T{A}[i][j][k]$ to denote the block of $\T{A}$ at index $(i,j,k)$.
+To perform the local computation, each processor $p$ must gather $q+1$ row blocks corresponding to the set $R_p$ for the matrix $\M{U}$. 
+The processor owns only the $\M{U}_{i}^{(p)}$ portion of the $\M{U}_{i}$ row block for each $i\in R_p$, therefore it must communicate with the other processors in $Q_i$ to gather the full $\M{U}_{i}$ block. 
+As any processor may communicate to at most $P-1$ processors, we expressed our communication pattern with a \Call{All-to-All}{} collective which is presented in \cref{line:mttkrp:startcommU} to \cref{line:mttkrp:stopcommV}. 
+Most of the pseudocode involves packing and unpacking of a temporary matrix $\bar{\M{U}}$ to organize the data for communication. 
+Each processor performs its share of local computations (ternary multiplications) in  \cref{line:mttkrp:startcomp} to \cref{line:mttkrp:stopcomp} to compute its partial contributions to $\M{V}$. 
+Then, each processor $p$ must share the partially computed $\M{V}_{i}$ with the other processors in $Q_i$ to obtain the final $\M{V}_{i}^{(p)}$ portion of $\M{V}_{i}$ for each $i\in R_p$. 
+This communication pattern is also expressed with an \Call{All-to-All}{} collective, which is presented in \cref{line:mttkrp:startcommV} to \cref{line:mttkrp:stopcommV}. 
+Similar to the communication of $\M{U}$, a temporary array $\bar{\M{V}}$ is employed to pack and unpack the data for communication. 
+The processor $p$ sums all partial results in \cref{line:mttkrp:reduceVi} to obtain the final $\M{V}_{i}^{(p)}$. 
 
 \subsubsection{Computational Cost Analysis}
-\label{sec:algo:compcost}
+\label{sec:algorithms:3d:compcost}
 
 We express the computational cost of the algorithm in terms of number of ternary multiplications performed. 
-Recall that the dimension of each row block of a vector is $b=n/(q^2+1)$, and the dimensions of each block of the symmetric tensor are $b \times b\times b$. 
+Recall that the dimension of each row block of a matrix is $b \times R$, and the dimensions of each block of the symmetric tensor are $b \times b\times b$, where $b==n/(q^2+1)$. 
 We analyze the amount of computations performed for each type of block of the symmetric tensor. 
-There are $b^3$ strict lower tetrahedral elements of $\T{A}$ in an off-diagonal block, therefore the number of ternary multiplications performed by the algorithm for each block is $3b^3$. 
+There are $b^3$ strict lower tetrahedral elements of $\T{A}$ in an off-diagonal block, therefore the number of ternary multiplications performed by the algorithm for each block is $3b^3 \cdot R$. 
 There are $b^2(b+1)/2$ lower tetrahedral elements of $\T{A}$ in a non-central diagonal block, of which $b^2(b-1)/2$ are strictly lower tetrahedral elements and $b^2$ are non-central diagonal elements. 
-Therefore, the number of ternary multiplications performed by the algorithm for each non-central diagonal block is  $3b^2(b-1)/2 + 2b^2$. 
+Therefore, the number of ternary multiplications performed by the algorithm for each non-central diagonal block is  $(3b^2(b-1)/2 + 2b^2)\cdot R$. 
 A central diagonal block contains $b(b+1)(b+2)/6$ lower tetrahedral elements of $\T{A}$, among which $b(b-1)(b-2)/6$ are strictly lower tetrahedral elements, $b(b-1)$ are non-central diagonal elements and $b$ are central diagonal elements. 
-Therefore, the number of ternary multiplications performed by the algorithm for each central diagonal block is $3b(b-1)(b-2)/6 + 2b(b-1) + b$.
+Therefore, the number of ternary multiplications performed by the algorithm for each central diagonal block is $(3b(b-1)(b-2)/6 + 2b(b-1) + b)\cdot R$.
 
-All ternary multiplications occur between \cref{line:sttvv:startcomp} and \cref{line:sttvv:stopcomp} in \Cref{alg:sttvv}. 
+
+All ternary multiplications occur between \cref{line:mttkrp:startcomp} and \cref{line:mttkrp:stopcomp} in \Cref{alg:3Dmttkrp}. 
 For every $p$, we have $|R_p|=q+1$, $|N_p| = q$ and $|D_p| \in \{0,1\}$. 
 Thus the computational cost of the algorithm, in terms of ternary multiplications performed, is at most 
-$$\frac{(q+1)q(q-1)}{6}\cdot 3b^3 + q \cdot 3b^2(b-1) + \frac{3b(b-1)(b-2)}{6}\text .$$
+$$\left(\frac{(q+1)q(q-1)}{6}\cdot 3b^3 + q \cdot (3b^2(b-1)/2 +2b^2) + \frac{3b(b-1)(b-2)}{6} + 2b(b-1) + b\right)\cdot R\text .$$
 As $q(q^2+1)=P$ and $b=n/(q^2+1)$, the leading order terms of the computational cost is
-$$ \frac{n^3}{2q^3} + \frac{3n^3}{q^5} + \frac{n^3}{2q^6} = \frac{n^3}{2P} + o\left(\frac{n^3}{P}\right)\text.$$      
+$$ \frac{n^3R}{2q^3} + \frac{3n^3R}{q^5} + \frac{n^3R}{2q^6} = \frac{n^3R}{2P} + o\left(\frac{n^3R}{P}\right)\text.$$      
 
 
 Note that we may not have perfect computational load balance, as not all processors are assigned a central diagonal block. 
@@ -1040,12 +1042,12 @@ However the imbalance does not affect the constant in the leading order term.
 
 
 \subsection{Communication Cost Analysis}
-\label{sec:algo:commcost}
+\label{sec:algorithms:3d:commcost}
 
 
 \subsubsection{New Results on Communication Costs}
 \label{sec:algo:stepscomm}
-Here we present results that we will use while analyzing communication cost of our parallel algorithm in \Cref{sec:algo:3d}. 
+Here we present results that we will use while analyzing communication cost of our parallel algorithm in \Cref{sec:algorithms:3d:pseudocode}. 
 One can easily obtain the following lemma by applying \Cref{thm:hall:graphformulation} on a bipartite graph where each vertex in $X$ and $Y$ is repeated $d$ times.
 
 \begin{lemma}
@@ -1076,44 +1078,44 @@ We remind the reader that, in our model, a processor can send and receive at mos
 \end{proof}
 
 \subsubsection{Communication Cost of \Cref{alg:3Dmttkrp}}
-The communication is performed in \cref{line:sttvv:AlltoAllx} to collect all required row blocks of the input vector $\V{x}$ and in \cref{line:sttvv:AlltoAlly} to distribute the partially computed row blocks of the output vector $\V{y}$. 
+The communication is performed in \cref{line:mttkrp:AlltoAllU} to collect all required row blocks of the input matrix $\M{U}$ and in \cref{line:mttkrp:AlltoAllV} to distribute the partially computed row blocks of the output matrix $\M{V}$. 
 
-Each row block of a vector is shared evenly among $q(q+1)$ processors. 
-Therefore, each participating processor must send $\frac{b}{q(q+1)}$ words of the block to all other participating processors and receive the same number of words from each of them. 
-For every $p$, $|R_p|=q+1$, therefore each processor owns portions of $q+1$ row blocks of a vector. 
-Thus, each processor must send  $(q+1)  \frac{b}{q(q+1)}\left(q(q+1) -1\right) = n\frac{q+1}{q^2+1} -\frac{n}{P}$ words and receive the same number of words, in total, for each vector.
+Each row block of a matrix is shared evenly among $q(q+1)$ processors. 
+Therefore, each participating processor must send $\frac{b}{q(q+1)}R$ words of the block to all other participating processors and receive the same number of words from each of them. 
+For every $p$, $|R_p|=q+1$, therefore each processor owns portions of $q+1$ row blocks of a matrix. 
+Thus, each processor must send  $(q+1)  \frac{b}{q(q+1)}\left(q(q+1) -1\right)R = nR\frac{q+1}{q^2+1} -\frac{nR}{P}$ words and receive the same number of words, in total, for each matrix.
 
 In~\Cref{tab:TBP-10-30}, we can observe that processor $1$ does not share any data with processor $26$. 
 This indicates that each processor does not need to communicate to all other processors. 
 We expressed communication in our algorithm using \Call{All-to-All}{} collectives to simplify our presentation. 
 However, it can be accomplished by directly communicating between source and destination. 
-We will show that it is possible to perform only the required amount of data transfers for each vector in $(q+1)\left(q(q+1) -1\right) - q\frac{q(q+1)}{2}= \frac{q^3}{2} + \frac{3q^2}{2} -1$ steps.
+We will show that it is possible to perform only the required amount of data transfers for each matrix in $(q+1)\left(q(q+1) -1\right) - q\frac{q(q+1)}{2}= \frac{q^3}{2} + \frac{3q^2}{2} -1$ steps.
 
-As each processor owns row blocks of a vector defined by a tetrahedral block partition, any pair of processors can share at most $2$ row blocks. 
+As each processor owns row blocks of a matrix defined by a tetrahedral block partition, any pair of processors can share at most $2$ row blocks. 
 Any pair of row blocks is present in $q+1$ sets $R_p$ by \Cref{lem:countSubsetsContainPair}, each participating processor will communicate data its data from $2$ row blocks with other participating processors. 
 There are $q(q+1)/2$ possible pairs for a $R_p$ set, therefore each processor will communicate $2$ row blocks with $\frac{q(q+1)}{2}(q+1-1) =\frac{q^2(q+1)}{2}$ processors. 
-By~\Cref{thm:proc:boundWords}, all required communication can be performed in $\frac{q^2(q+1)}{2}$ steps, where each processor sends and receives $\frac{q^2(q+1)}{2} \cdot \frac{2b}{q(q+1)}$ words. 
-The distribution presented in \Cref{tab:TBP-10-30} shows that each processor will communicate $2$ blocks with $18$ processor for each vector.
+By~\Cref{thm:proc:boundWords}, all required communication can be performed in $\frac{q^2(q+1)}{2}$ steps, where each processor sends and receives $\frac{q^2(q+1)}{2} \cdot \frac{2b}{q(q+1)}R$ words. 
+The distribution presented in \Cref{tab:TBP-10-30} shows that each processor will communicate $2$ blocks with $18$ processor for each matrix.
 
 
-Now we determine the number of processors with which a processor will communicate only one row block of each vector.
+Now we determine the number of processors with which a processor will communicate only one row block of each matrix.
 Our algorithm requires each processor communicates $(q(q+1)-1)(q+1)$ row blocks, where $2$ blocks must be sent to each of $\frac{q^2(q+1)}{2}$ processors. 
-Therefore, each processor will communicate only one row block with  $q^2-1$ processors. By~\Cref{thm:proc:boundWords}, all required communications can be performed in $q^2-1$ steps, where each processor sends and receives $(q^2-1) \cdot \frac{b}{q(q+1)}$ words.
-In our working example processor 1 communicates only one row block with processors $8, 11, 16, 19, 21, 24, 27$ and $30$.
+Therefore, each processor will communicate only one row block with  $q^2-1$ processors. By~\Cref{thm:proc:boundWords}, all required communications can be performed in $q^2-1$ steps, where each processor sends and receives $(q^2-1) \cdot \frac{b}{q(q+1)}R$ words.
+In our working example processor $1$ communicates only one row block with processors $8, 11, 16, 19, 21, 24, 27$ and $30$.
 
-Thus each processor sends and receives $q^2(q+1) \cdot \frac{b}{q(q+1)} + (q^2-1) \cdot \frac{b}{q(q+1)} = n\frac{q+1}{q^2+1} -\frac{n}{P}$ words in $\frac{q^2(q+1)}{2}+q^2-1 = \frac{q^3}{2} + \frac{3q^2}{2} -1$ steps. We show a sequence of communication steps for a relatively small example in \Cref{sec:anotherExample}.
+Thus each processor sends and receives $\left(q^2(q+1) \cdot \frac{b}{q(q+1)} + (q^2-1) \cdot \frac{b}{q(q+1)}\right)R = nR\frac{q+1}{q^2+1} -\frac{nR}{P}$ words in $\frac{q^2(q+1)}{2}+q^2-1 = \frac{q^3}{2} + \frac{3q^2}{2} -1$ steps. We show a sequence of communication steps for a relatively small example in \Cref{sec:anotherExample}.
 
-As communication is performed for both vectors, the bandwidth cost of the algorithm is
-$$2\left(n\frac{q+1}{q^2+1} -\frac{n}{P}\right)\text.$$
+As communication is performed for both matrices, the bandwidth cost of the algorithm is
+$$2\left(nR\frac{q+1}{q^2+1} -\frac{nR}{P}\right)\text.$$
 
-As $P=q(q^2+1)$, which implies that $(q^2+1)/(q+1) \approx P^{1/3}$, the bandwidth cost is dominated by $ 2(n/P^{1/3} - n/P)$. Hence the bandwidth cost of the algorithm matches the leading term in the lower bound exactly.
+As $P=q(q^2+1)$, which implies that $(q^2+1)/(q+1) \approx P^{1/3}$, the bandwidth cost is dominated by $ 2(nR/P^{1/3} - nR/P)$. Hence the bandwidth cost of the algorithm matches the leading term in the lower bound exactly.
 
 \paragraph{Communication cost of our algorithm with All-to-All collectives}
-Here we discuss bandwidth cost of our algorithm when \Call{All-to-All}{} collectives are used to communicate both vectors $\V{x}$ and $\V{y}$. An \Call{All-to-All}{} collective, using an algorithm that achieves optimal bandwidth cost, takes $P-1$ steps~\cite{Thakur:CollectiveCommunications:2005}.
-For each vector, at each step, a processor may send its own data of $2$ row blocks to another processor. 
-Therefore, the bandwidth cost of each step is $2\frac{b}{q(q+1)}$, and the overall bandwidth cost of an \Call{All-to-All}{} collective is $2\frac{b}{q(q+1)} (P-1) = \frac{2n}{q+1} (1-1/P)$. 
-As communication is performed for both vectors, the bandwidth cost of the algorithm using \Call{All-to-All}{} collectives is $\frac{4n}{q+1} (1-1/P)$. 
-Given that $P=q(q^2+1)$, which implies $q\approx P^{1/3}$, the bandwidth cost is dominated by $4n/P^{1/3}$, which is twice the leading term in the lower bound.
+Here we discuss bandwidth cost of our algorithm when \Call{All-to-All}{} collectives are used to communicate both matrices $\M{U}$ and $\M{V}$. An \Call{All-to-All}{} collective, using an algorithm that achieves optimal bandwidth cost, takes $P-1$ steps~\cite{Thakur:CollectiveCommunications:2005}.
+For each matrix, at each step, a processor may send its own data of $2$ row blocks to another processor. 
+Therefore, the bandwidth cost of each step is $2\frac{b}{q(q+1)}R$, and the overall bandwidth cost of an \Call{All-to-All}{} collective is $2\frac{b}{q(q+1)}R (P-1) = \frac{2nR}{q+1} (1-1/P)$. 
+As communication is performed for both matrices, the bandwidth cost of the algorithm using \Call{All-to-All}{} collectives is $\frac{4nR}{q+1} (1-1/P)$. 
+Given that $P=q(q^2+1)$, which implies $q\approx P^{1/3}$, the bandwidth cost is dominated by $4nR/P^{1/3}$, which is twice the leading term in the lower bound.
 
 
 
