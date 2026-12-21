@@ -946,7 +946,7 @@ Now we present our algorithm that attains the lower bound of \Cref{thm:memindepl
 		\State $\bar{\M{U}}_{p'} = \M{U}_{i}^{(p)}$
 		\EndFor
 		\EndFor
-		\State $\bar{\M{U}}$ = \Call{All-to-All}{$\bar{\M{U}},\Pi$}\label{line:mttkrp:AlltoAllx}
+		\State $\bar{\M{U}}$ = \Call{All-to-All}{$\bar{\M{U}},\Pi$}\label{line:mttkrp:AlltoAllU}
 		\ForAll{$i \in R_p$}
 		\ForAll{$p' \in Q_i \backslash \{p\}$}
 		\State Store $\bar{\M{U}}_{p'}$ into $\M{U}_{i}$
@@ -1215,7 +1215,102 @@ Given that $P=q(q^2+1)$, which implies $q\approx P^{1/3}$, the bandwidth cost is
 %\section{Research Methods}
 
 
+\appendix
+\newpage
+\section{Another Example of Tetrahedral Block Partition}
+\label{sec:anotherExample}
 
+While our main text focused on Steiner $(n,r,s)$ systems in the infinite family from finite spherical geometries, there are many more Steiner $(n,r,3)$ systems which can be used to generate tetrahedral block partitions.
+We will use a smaller system to demonstrate a sequence of steps for the required point-to-point communication.
+\Cref{app:tab:TBP-PRS-8-14} shows the assignment of all lower tetrahedron blocks of a symmetric tensor from a Steiner $(8,4,3)$ system. 
+This system does not belong to the family of Steiner $(q^\alpha +1, q+1, 3)$ systems, but exists in the literature.
+
+
+\begin{table}[ht]
+	\begin{tabular}{|c|c|c|c||c|c|}
+		\hline
+		$p$ & $R_p$ & $N_p$ & $D_p$ & $i$ & $Q_i$\\
+		\hline
+		1 & \{1,2,3,4\} & \{(2,2,1), (3,3,2), (2,1,1), (3,2,2)\} & \{(1,1,1)\} & 1 & \{1,2,3,4,5,6,7\}\\
+		2 & \{1,2,5,6\} & \{(5,5,1), (6,6,1), (5,1,1), (5,2,2)\} & \{(2,2,2)\} & 2 & \{1,2,3,8,9,10,11\}\\
+		3 & \{1,2,7,8\} & \{(7,7,1), (8,8,1), (7,1,1), (7,2,2)\} & \{(7,7,7)\} & 3 & \{1,4,5,8,9,12,13\}\\
+		4 & \{1,3,5,7\} & \{(7,7,3), (7,7,5), (3,1,1), (7,3,3)\} & \{(3,3,3)\} & 4 & \{1,6,7,10,11,12,13\}\\
+		5 & \{1,3,6,8\} & \{(6,6,3), (3,3,1), (6,1,1), (8,1,1)\} & \{(6,6,6)\} & 5 & \{2,4,6,8,10,12,14\}\\
+		6 & \{1,4,5,8\} & \{(8,8,4), (5,5,4), (4,1,1), (5,4,4)\} & \{(5,5,5)\} & 6 & \{2,5,7,9,11,12,14\}\\
+		7 & \{1,4,6,7\} & \{(7,7,4), (4,4,1), (6,4,4), (7,6,6)\} & \{(4,4,4)\} & 7 & \{3,4,7,9,10,13,14\}\\
+		8 & \{2,3,5,8\} & \{(8,8,5), (5,5,3), (5,3,3), (8,2,2)\} & \{(8,8,8)\} & 8 & \{3,5,6,8,11,13,14\}\\
+		9 & \{2,3,6,7\} & \{(6,6,2), (7,7,2), (6,2,2), (6,3,3)\} & \{\} & & \\
+		10 & \{2,4,5,7\} & \{(5,5,2), (4,4,2), (4,2,2), (7,4,4)\} & \{\} & & \\
+		11 & \{2,4,6,8\} & \{(8,8,2), (8,8,6), (8,4,4), (8,6,6)\} & \{\} & & \\
+		12 & \{3,4,5,6\} & \{(6,6,4), (4,4,3), (4,3,3), (6,5,5)\} & \{\} & & \\
+		13 & \{3,4,7,8\} & \{(8,8,3), (8,8,7), (8,3,3), (8,7,7)\} & \{\} & & \\
+		14 & \{5,6,7,8\} & \{(6,6,5), (7,7,6), (7,5,5), (8,5,5)\} & \{\} & & \\
+		\hline
+	\end{tabular}
+	\caption{Processor and row block sets of tetrahedral block partition for $m=8$ and $P=14$. Processor $p$ has all $TB_3(R_p)\cup N_p\cup D_p$ blocks of the symmetric tensor and performs all required computations with them. Row block $i$ of a matrix is evenly distributed  among all processors of $Q_i$.} \label{app:tab:TBP-PRS-8-14}
+\end{table}
+
+\Cref{fig:communicationsteps} shows a sequence of steps to perform all required communication for the assignment of \Cref{app:tab:TBP-PRS-8-14} with $m=8$ and $P=14$. In each step, every processor directly communicates with another processor. Note that the number of steps is $12$, which is less than $P-1$.
+
+
+\begin{figure}[htb]
+	\begin{center}
+		\subfloat[{\scriptsize Step 1.}]{
+			\def\seq{1/1,2/13,3/14,4/12,5/11,6/10,7/8,8/9,9/7,10/6,11/5,12/4,13/3,14/2}
+			\centering
+			\input{fig/CommPattern-1.tex}}$\qquad$		
+		\subfloat[{\scriptsize Step 2.}]{
+			\def\seq{1/1,2/13,3/14,4/12,5/11,6/10,7/8,8/9,9/7,10/6,11/5,12/4,13/3,14/2}
+			\centering
+			\input{fig/CommPattern-2.tex}}
+		
+		\subfloat[{\scriptsize Step 3.}]{
+			\def\seq{1/1,2/12,3/13,4/9,5/14,6/10,7/7,8/11,9/8,10/6,11/4,12/2,13/5,14/3}
+			\centering
+			\input{fig/CommPattern-1.tex}}$\qquad$
+		\subfloat[{\scriptsize Step 4.}]{
+			\def\seq{1/1,2/12,3/13,4/9,5/14,6/10,7/7,8/11,9/8,10/6,11/4,12/2,13/5,14/3}
+			\centering
+			\input{fig/CommPattern-2.tex}}
+		
+		\subfloat[{\scriptsize Step 5.}]{
+			\def\seq{1/1,2/8,3/13,4/6,5/10,6/9,7/5,8/12,9/4,10/7,11/3,12/14,13/2,14/11}
+			\centering
+			\input{fig/CommPattern-1.tex}}$\qquad$
+		\subfloat[{\scriptsize Step 6.}]{
+			\def\seq{1/1,2/8,3/13,4/6,5/10,6/9,7/5,8/12,9/4,10/7,11/3,12/14,13/2,14/11}
+			\centering
+			\input{fig/CommPattern-2.tex}}
+		
+		\subfloat[{\scriptsize Step 7.}]{
+			\def\seq{1/1,2/4,3/8,4/3,5/6,6/14,7/7,8/5,9/13,10/11,11/9,12/2,13/12,14/10}
+			\centering
+			\input{fig/CommPattern-1.tex}}$\qquad$
+		\subfloat[{\scriptsize Step 8.}]{
+			\def\seq{1/1,2/4,3/8,4/3,5/6,6/14,7/7,8/5,9/13,10/11,11/9,12/2,13/12,14/10}
+			\centering
+			\input{fig/CommPattern-2.tex}}			
+		
+		\subfloat[{\scriptsize Step 9.}]{
+			\def\seq{1/1,2/7,3/12,4/9,5/4,6/14,7/5,8/8,9/2,10/10,11/13,12/3,13/11,14/6}
+			\centering
+			\input{fig/CommPattern-1.tex}}$\qquad$
+		\subfloat[{\scriptsize Step 10.}]{
+			\def\seq{1/1,2/7,3/12,4/9,5/4,6/14,7/5,8/8,9/2,10/10,11/13,12/3,13/11,14/6}
+			\centering
+			\input{fig/CommPattern-2.tex}}
+		
+		\subfloat[{\scriptsize Step 11.}]{
+			\def\seq{1/1,2/9,3/3,4/10,5/4,6/13,7/7,8/2,9/6,10/12,11/8,12/14,13/11,14/5}
+			\centering
+			\input{fig/CommPattern-1.tex}}$\qquad$
+		\subfloat[{\scriptsize Step 12.}]{
+			\def\seq{1/1,2/9,3/3,4/10,5/4,6/13,7/7,8/2,9/6,10/12,11/8,12/14,13/11,14/5}
+			\centering
+			\input{fig/CommPattern-2.tex}}
+	\end{center}
+	\caption{A sequence of $12$ communication steps to perform all required data transfers among all $14$ processors for the tetrahedral block partition of \Cref{app:tab:TBP-PRS-8-14}. $i\rightarrow j$ indicates that processor $i$ sends a message to processor $j$. In each step, a processor sends and receives exactly one message.\label{fig:communicationsteps}}
+\end{figure}
 
 \end{document}
 \endinput

@@ -1,0 +1,16 @@
+%!TEX root = ../TensorEigenValue.tex
+
+% set offset
+\pgfmathsetmacro{\offset}{.33}
+
+\begin{tikzpicture}[scale=0.45, every node/.style={transform shape}]
+	\foreach \x/\y in \seq {
+		\node[circle, draw, fill=blue!15, minimum size=5mm] (N\x) at (\x-0.5, 0) {\y};
+	}
+	\foreach \i in {1,...,13} {
+		\pgfmathtruncatemacro{\next}{\i+1}
+		\draw[->] (N\i) -- (N\next);
+	}
+	\draw[->] (N14) to [out=150,in=35] (N1);	
+\end{tikzpicture}
+
