@@ -403,6 +403,9 @@ A parallel atomic symmetric MTTKRP algorithm computes each \emph{\arraymul} on o
 We use the $\alpha-\beta-\gamma$ computation model \cite{Thakur:CollectiveCommunications:2005,Chan:CollectiveCommunications:2007} on $P$ processor. Each processor operates with data of its local memory. It performs communication to access data residing on other processor's local memory. We assume that the network is fully connected and bi-directional, and each processor can send and receive at most one message at a time. Communication refers to send and receive operations performed by processors. Communication cost depends on the number of messages (latency cost) and the volume of communication (bandwidth cost). For large messages, usually the bandwidth cost dominates latency cost. Therefore, we mainly focus on bandwidth cost in this work. The communication cost of an algorithm is defined as the cost along the critical path.
 
 \todo[inline]{SK: add information precisely.}
+\begin{itemize}
+	\item Bandwidth optimal data transfer algorithms
+\end{itemize}
 %Our parallel algorithms in \cref{sec:memIndepAlgorithms} use \Call{All-to-All}{} and \Call{Reduce-Scatter}{} collectives to perform communication between processors.
 %As pairwise exchange algorithms have optimal bandwidth costs, we assume that they are used for both collectives.
 %The latency cost is $P-1$ when either collective is being performed on $P$ processors.
@@ -613,6 +616,7 @@ We now extend \Cref{lem:simplifiedHBL}  for a symmetric set of points correspond
 	\end{cases}.$$
 	
 \end{theorem}
+\todo[inline]{Verify the expression for the last case.}
 
 
 \begin{proof}
@@ -750,10 +754,6 @@ To do this, each processor begins the computation with a tetrahedral block of th
 Thus the number of processors $P$ must match the number of tetrahedral blocks produced by our blocking scheme of \Cref{sec:tbc}, and we assume that $P=q(q^2+1)$ for some prime power $q$.
 
 
-%As the communication lower bounds of \Cref{sec:bounds} do not contain any terms from communicating the symmetric tensor, we design algorithms that only communicate entries from the vectors.
-%To do this, each processor begins the computation with a tetrahedral block of the symmetric tensor and performs all computations that involve elements of the block.
-%Thus the number of processors $P$ must match the number of tetrahedral blocks produced by our blocking scheme, and we assume that $P=q(q^2+1)$ for some prime power $q$.
-
 \subsubsection{Data distributions and assignment of computations}
 \label{sec:dataDistributions}
 In order to partition the lower tetrahedron of a tensor with dimension $n$ using a Steiner $(q^2+1,q+1,3)$ system we follow Al Daas et al.~\cite{ABGKR23} and use a tetrahedral block of blocks.
@@ -855,7 +855,8 @@ As $|R_p| = q+1$, processor $p$ has all $(q+1)q(q-1)/6$ off-diagonal blocks corr
 For example, $R_3= \{1,2,6,10\}$ in \Cref{tab:TBP-10-30} indicates that processor $3$ has blocks $(6,2,1), (10,2,1), (10,6,1)$ and $(10,6,2)$ of the symmetric tensor and will perform all computation involving these blocks.
 
 
-\paragraph{Data distribution of both matrices} 
+\paragraph{Data distribution of both matrices}
+\label{sec:3d:assignment:matrices} 
 We distribute row blocks of matrices $\M{U}$ and $\M{V}$ to be compatible with the data required by each processor. 
 By~\Cref{lem:countSubsetsContainElement}, each row block of the matrices is required on $q(q+1)$ processors, so we distribute the row block equally on these processors. 
 We assume that $b=\frac{n}{q^2+1}\geq q(q+1)$ to ensure that we can divide each row block across all the processors that require it.
@@ -1105,10 +1106,10 @@ In our working example processor $1$ communicates only one row block with proces
 
 Thus each processor sends and receives $\left(q^2(q+1) \cdot \frac{b}{q(q+1)} + (q^2-1) \cdot \frac{b}{q(q+1)}\right)R = nR\frac{q+1}{q^2+1} -\frac{nR}{P}$ words in $\frac{q^2(q+1)}{2}+q^2-1 = \frac{q^3}{2} + \frac{3q^2}{2} -1$ steps. We show a sequence of communication steps for a relatively small example in \Cref{sec:anotherExample}.
 
-As communication is performed for both matrices, the bandwidth cost of the algorithm is
-$$2\left(nR\frac{q+1}{q^2+1} -\frac{nR}{P}\right)\text.$$
+As communication is performed for both matrices, the communication cost of the algorithm is
+$$\alpha\cdot2\left(\frac{q^3}{2} + \frac{3q^2}{2}-1\right) +\beta\cdot 2\left(nR\frac{q+1}{q^2+1} -\frac{nR}{P}\right)\text.$$
 
-As $P=q(q^2+1)$, which implies that $(q^2+1)/(q+1) \approx P^{1/3}$, the bandwidth cost is dominated by $ 2(nR/P^{1/3} - nR/P)$. Hence the bandwidth cost of the algorithm matches the leading term in the lower bound exactly.
+As $P=q(q^2+1)$, which implies that $(q^2+1)/(q+1) \approx P^{1/3}$ and $q \approx P^{1/3}$, the communication cost is dominated by $\alpha\cdot2\left(P/2+3P^{2/3}/2-1\right) + \beta\cdot 2\left(nR/P^{1/3} - nR/P\right)$. Hence the bandwidth cost of the algorithm matches the leading term in the lower bound exactly.
 
 \paragraph{Communication cost of our algorithm with All-to-All collectives}
 Here we discuss bandwidth cost of our algorithm when \Call{All-to-All}{} collectives are used to communicate both matrices $\M{U}$ and $\M{V}$. An \Call{All-to-All}{} collective, using an algorithm that achieves optimal bandwidth cost, takes $P-1$ steps~\cite{Thakur:CollectiveCommunications:2005}.
@@ -1118,9 +1119,18 @@ As communication is performed for both matrices, the bandwidth cost of the algor
 Given that $P=q(q^2+1)$, which implies $q\approx P^{1/3}$, the bandwidth cost is dominated by $4nR/P^{1/3}$, which is twice the leading term in the lower bound.
 
 
-\todo[inline]{SK: Replace $R_p$ with another name}
+\todo[inline]{SK: Replace $R_p$ with another name. Alternatively, we can denote rank by $\rho$.}
 \subsection{4D Parallel Algorithms}
 \label{sec:algorithms:4d}
+When $P$ is sufficiently large, we use a $4D$ algorithm. It is outlined in \Cref{alg:4Dmttkrp}. The algorithm partitions the computation along all four dimensions. Therefore, it requires communication of the tensor and both matrices. The idea of the $4D$ algorithm is to perform the $3D$ algorithm on a portion of $R$ using disjoint sets of processors. The algorithm is communication optimal when $(1\leq R \leq \frac{(n-1)(n-2)}{2^3}  \text {and } P > \frac{n(n-1)(n-2)}{(2^3 R)^{3/2}})$ or $(\frac{(n-1)(n-2)}{2^3} \leq R \leq n^2 \text{ and } P > \frac{2^3nR}{((n-1)(n-2))^{3/2}})$.
+
+
+
+
+\subsubsection{Data Distribution and Algorithm}
+\label{sec:algorithms:4d:dataDistribution}
+The algorithm uses a $p_1\times p_2$ grid of processors. It combines the 1D and 3D algorithms by performing the 3D algorithm using $p_1$ processors across each of the $p_2$ slices of processors. Each set of $p_1$ processors works with the full symmetric tensor and the matrices of dimensions $n\times R/p_2$. When $p_2=1$, it exactly reduces to the 3D algorithm. The distribution of the symmetric tensor must be compatible with the 3D tetrahedron block distribution, and the distribution of the matrices must be in row blocks according to the symmetric tensor distribution. Similar to the 3D algorithm, each processor works with approximately $\frac{n^3}{6p_1}$ elements. These elements are distributed evenly among $p_2$ processors at the beginning of the computation. Thus, each processor has approximately $\frac{n^3/(6p_1)}{p_2} = \frac{n^3}{6P}$ elements of the symmetric tensor at the beginning. Each $n\times R/p_2$ portion of the matrices is distributed across $p_1$ processors according to \Cref{sec:3d:assignment:matrices} such that we do not need to communicate the symmetric tensor among these processors. Thus, each processor has $\frac{nR/p_2}{p_1} = \frac{nR}{P}$ elements of $\M{U}$ at the beginning of the computation and the same number of elements of $\M{V}$ at the end of the computation. 
+
 
 
 \begin{algorithm}
@@ -1142,8 +1152,26 @@ Given that $P=q(q^2+1)$, which implies $q\approx P^{1/3}$, the bandwidth cost is
 	\end{algorithmic}
 \end{algorithm}
 
+Each processor performs an \Call{All-Gather}{} in \Cref{line:4Dmttkrp:all-gather} among $p_2$ processors to obtain the required number of tensor elements. After that, the 3D algorithm is called on $p_2$ sets of $p_1$ processors. Each $n\times R/p_2$ portion of the output matrix $\M{V}$ is distributed evenly among $p_1$ processors. 
 
 
+\subsubsection{Computational and Communication Cost Analysis}
+\label{sec:algorithms:4d:compcommcost}
+Following the calculation of \Cref{sec:algorithms:3d:compcost}, the leading order terms of the computational cost of the algorithm, in terms of ternary multiplications performed, are $\frac{n^3R/p_2}{2p_1} + o\left(\frac{n^3R/p_2}{p_1}\right) = \frac{n^3R}{2P} + o\left(\frac{n^3R}{P}\right)$.
+
+
+Communication of $\T{X}$ occurs in \Cref{line:4Dmttkrp:all-gather} using the \Call{All-Gather}{} collective. The communication cost of the collective is dominated by $\alpha \log_2(p_2) + \beta\frac{n^3}{6p_1}(1-\frac{1}{p_2})\text.$
+
+Communication of $\M{U}$ and $\M{V}$ occurs in the 3D algorithm. Therefore, following the calculation of \Cref{sec:algorithms:3d:commcost}, the communication cost is dominated by $\alpha \cdot 2 (p_1/2 + 3p_1^{2/3}/2-1) + \beta \cdot 2(\frac{nR/p_2}{{p_1}^{1/3}}-\frac{nR/p_2}{p_1}) \text.$ 
+
+Thus the total communication cost of \Cref{alg:4Dmttkrp} in leading order terms is  $$\alpha \cdot (p_1+ \log_2(p_2)) + \beta \cdot \left(\frac{n^3}{6p_1} + 2\frac{nR}{p_2{p_1}^{1/3}}\right)\text.$$ 
+
+
+\subsubsection{Communication Optimality of \Cref{alg:4Dmttkrp}}
+\label{sec:algorithms:4d:commoptimality}
+When $(1\leq R \leq \frac{(n-1)(n-2)}{2^3}  \text {and } P > \frac{n(n-1)(n-2)}{(2^3 R)^{3/2}})$ or $(\frac{(n-1)(n-2)}{2^3} \leq R \leq n^2 \text{ and } P > \frac{2^3nR}{((n-1)(n-2))^{3/2}})$, the 4D algorithm, \Cref{alg:4Dmttkrp}, is optimal. To determine the optimal values of $p_1$ and $p_2$, the communication costs for each matrix and the tensor should match the corresponding lower bound terms. 
+%Bandwidth cost associated with the symmetric tensor in the communication cost expression is $\frac{n^3}{6p_1}$. We set this equal to $\frac{2^{4/5}}{3} \left(\frac{n(n-1)(n-2)R}{P}\right)^{3/5}$ and solve for $p_1$.
+We set $p_1=\left(\frac{n^2}{2^3R}\right)^{3/5}\cdot P^{3/5}$ and $p_2=\left(\frac{2^3R}{n^2}\right)^{3/5}\cdot P^{2/5}$. The bandwidth cost of the algorithm with these values of $p_1$ and $p_2$ simplifies to $\frac{5}{3\cdot2^{1/5}} \left(\frac{n^3R}{P}\right)^{3/5}$, which exactly matches the leading order term of the lower bound.
 
 
 
