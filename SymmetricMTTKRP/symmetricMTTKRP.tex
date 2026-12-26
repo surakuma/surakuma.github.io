@@ -177,21 +177,60 @@
 %%
 %% The "title" command has an optional parameter,
 %% allowing the author to define a "short title" to be used in page headers.
-\title[Communication Lower Bounds for Symmetric MTTKRP]{Communication Lower Bounds for Symmetric Matricized-Tensor Times Khatri-Rao Product}
+\title[Communication Optimal Algorithms for Symmetric MTTKRP]{Communication Optimal Algorithms for Parallel Symmetric Matricized-Tensor Times Khatri-Rao Product}
+\titlenote{A preliminary version of this work, the Brief Announcement article~\cite{ABGKRV-SPAA2025}, studies the parallel communication cost of multiplying the same vector along two modes of a $3$-dimensional symmetric tensor. The problem considered in that article corresponds to a special case of the present work in which the associated CP rank is $1$.}
 
-\author{Author1}
-%\authornote{Both authors contributed equally to this research.}
-\email{trovato@corporation.com}
-\orcid{1234-5678-9012}
-\author{Author2}
-%\authornotemark[1]
-\email{webmaster@marysville-ohio.com}
+
+
+%\author{Author1}
+%%\authornote{Both authors contributed equally to this research.}
+%\email{trovato@corporation.com}
+%\orcid{1234-5678-9012}
+%\author{Author2}
+%%\authornotemark[1]
+%\email{webmaster@marysville-ohio.com}
+%\affiliation{%
+%	\institution{Institute for Clarity in Documentation}
+%	\city{Dublin}
+%	\state{Ohio}
+%	\country{USA}
+%}
+
+\author{Grey Ballard}
+\orcid{0000-0003-1557-8027}
 \affiliation{%
-	\institution{Institute for Clarity in Documentation}
-	\city{Dublin}
-	\state{Ohio}
+	\institution{Wake Forest University}
+	\city{Winston-Salem}
+	\state{NC}
+	\country{USA}}
+\email{ballard@wfu.edu}
+
+\author{Suraj Kumar}
+\orcid{0009-0001-1449-0165}
+\affiliation{%
+	\institution{Institut national de recherche en sciences et technologies du num\'erique}
+	\city{Lyon}
+	\country{France}
+}
+\email{suraj.kumar@inria.fr}
+
+\author{Kathryn Rouse}
+\orcid{0009-0001-4045-0423}
+\affiliation{%
+	\institution{Inmar Intelligence}
+	\city{Winston-Salem}
+	\state{NC}
 	\country{USA}
 }
+\email{kathryn.rouse@inmar.com}
+
+
+
+
+
+%A preliminary version of this work, the Brief Announcement article~\cite{ABGKRV-SPAA2025}, focuses on the parallel communication cost of multiplying the same vector along two modes of a $3$-dimensional symmetric tensor. That can be viewed as a special case of the present work where the associated CP rank is $1$.
+
+
 %
 %\author{Lars Th{\o}rv{\"a}ld}
 %\affiliation{%
@@ -205,7 +244,7 @@
 %	\institution{Inria Paris-Rocquencourt}
 %	\city{Rocquencourt}
 %	\country{France}
-%}
+%}s
 %
 %\author{Aparna Patel}
 %\affiliation{%
@@ -236,7 +275,7 @@
 %% other information printed in the page headers. This command allows
 %% the author to define a more concise list
 %% of authors' names for this purpose.
-\renewcommand{\shortauthors}{Author1 et al.}
+\renewcommand{\shortauthors}{Ballard et al.}
 
 %%
 %% The abstract is a short summary of the work to be presented in the
@@ -281,7 +320,7 @@ Matricized-Tensor Times Khatri-Rao Product (MTTKRP) is a key computation in algo
 %\ccsdesc[100]{Do Not Use This Code~Generate the Correct Terms for Your Paper}
 
 
-\keywords{CP Tensor decomposition, MTTKRP computation, Communication lower bounds, Parallel algorithms}
+%\keywords{CP Tensor decomposition, MTTKRP computation, Communication lower bounds, Parallel algorithms}
 
 
 
@@ -322,12 +361,13 @@ An $R$-rank symmetric Canonical Polyadic (CP) decomposition of a $3$-dimensional
 
 \section{Related Work}
 \label{sec:relatedwork}
-TODO..
+There are several studies on establishing communication lower bounds for linear algebra computations. The first bounds were proposed by Hong and Kung~\cite{HK81} for various computations by analyzing their computation graphs for a sequential machine. Aggarwal et al.~\cite{ACS90} extended their work and derived parallel communication lower bounds for matrix multiplication. Irony et al.~\cite{IRONY:JPDC04} reproduced the same parallel bounds using a simplified approach based on the Loomis-Whitney inequality~\cite{LW49}. Ballard et al.~\cite{Ballard:3NL} employed the Loomis-Whitney inequality to derive sequential and parallel communication lower bounds for all linear algebra computations that can be expressed with three nested loops. Christ et al.~\cite{Christ:EECS-2013-61} generalized the Loomis-Whitney inequality for arbitrary loop nesting. We apply their inequality to derive  communication lower bounds in \Cref{sec:lb:symmMTTKRP}.
 
-Our earlier conference article~\cite{} studied the parallel communication cost of multiplying the same vector along two modes of a $3$-dimensional symmetric tensor. This can be viewed as a special case of the present work where the associated CP rank is $1$.
+There are relatively few studies on communication lower bounds for computations involving tensors. Ballard et al.~\cite{BKR18,BR20,ABGKR24} established communication lower bounds for the Matricized-Tensor Times Khatri-Rao Product (MTTKRP) and Multiple Tensor Times Matrix (Multi-TTM) computations using the generalized inequality of Christ et al.~\cite{Christ:EECS-2013-61}. Ziogas et al.~\cite{ZKBSH22} improved the leading order constant for the sequential and memory dependent parallel lower bounds for MTTKRP, assuming that the iteration points of the computation are processed in a hyperrectangle shape. Solomnik et al.~\cite{Solomonik:SISC:2021} established communication lower bounds for symmetric tensor contractions.
 
 
-
+ 
+Olivry et al.~\cite{OLPSR20} and Kwasniewski et al.~\cite{KB+21}  automatically derived sequential lower bounds for several linear algebra computations by analyzing  their computational graphs. Many of these bounds are tight, but the leading order constants are not tight for computations involving symmetric matrices. Beaumont et al.~\cite{BELV22} improved the constant for the sequential lower bound of SYRK by taking advantage of symmetry. They also provided an algorithm that matches the lower bound. Their algorithm uses a triangle block partition of the symmetric matrix to achieve maximum reuse of the non-symmetric matrix elements. Al Daas et al.~\cite{ABGKR23, ABGKRV25} derived a symmetric version of the Loomis-Whitney inequality which they used to derive sequential and parallel communication lower bounds for three nested loop computations involving a symmetric matrix. They used new families of triangle block partitions derived from finite geometries and adapted the triangle block partition proposed by Beaumont et al.~\cite{BELV22} to the parallel case. They also provided algorithms for SYRK, SYR2K and SYMM, all of which achieve the matching communication lower bounds. We follow their approach and use finite geometries to obtain partitions for 3-dimensional symmetric tensors in \Cref{sec:tbc}.
 
 \section{Notations and Preliminaries}
 \label{sec:notations}
