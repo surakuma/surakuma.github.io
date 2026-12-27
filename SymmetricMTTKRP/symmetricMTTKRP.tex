@@ -281,8 +281,8 @@
 %% The abstract is a short summary of the work to be presented in the
 %% article.
 \begin{abstract}
-Matricized-Tensor Times Khatri-Rao Product (MTTKRP) is a key computation in algorithms for computing a CP decomposition of a tensor. We establish communication lower bound that determines how much data movement is required to perform the 3-dimensional symmetric MTTKRP in parallel. The core idea of the proof relies on a key geometric inequality for a symmetric computation involving 3-dimensional tensors and on analytically solving a constrained nonlinear optimization problem. We show that the communication lower bound is tight by presenting an optimal algorithm in which the data is distributed by extending the triangle block partition scheme for symmetric matrices to 3-dimensional symmetric tensors.
-
+Matricized-Tensor Times Khatri-Rao Product (MTTKRP) is a key computation in algorithms for computing a CP decomposition of a tensor. We establish communication lower bounds that determine how much data movement is required to perform the 3-dimensional symmetric MTTKRP in parallel. The core idea of the proof relies on a key geometric inequality for symmetric computations involving 3-dimensional tensors and on analytically solving a constrained nonlinear optimization problem. We show that the communication lower bounds are tight by presenting optimal algorithms in which the data is distributed by extending the triangle block partition scheme for symmetric matrices to 3-dimensional symmetric tensors.
+%We use finite geometries to obtain partitions for our algorithms. 
 \end{abstract}
 
 %%
@@ -335,6 +335,12 @@ Matricized-Tensor Times Khatri-Rao Product (MTTKRP) is a key computation in algo
 
 \section{Introduction}
 \label{sec:intro}
+Symmetry allows us to work with fewer unique entries of matrices and tensors. For example, a symmetric matrix has roughly half as many unique entries  as a non-symmetric one. Exploiting symmetry can also reduce the required number of operations of certain computations by skipping redundant work. Recent studies further demonstrate that symmetric matrix computations can achieve reduced communication costs by exploiting symmetry on both sequential and parallel machines~\cite{BELV22,BDELV22,ABGKR23,ABGKRV25}.
+
+These savings can grow substantially for a $d$-dimensional symmetric tensor of dimensions $n\times n\times \cdot \times n$, which has approximately $\frac{n^d}{d!}$ unique entries. We consider a symmetric tensor entry to be invariant under permutation of its indices. Such a tensor is also referred to as fully symmetric in the literature. In this work, we focus on a computation involving a $3$-dimensional symmetric tensor.
+
+
+
 An $R$-rank symmetric Canonical Polyadic (CP) decomposition of a $3$-dimensional tensor $\T{X}$ expresses it as a sum of $R$ symmetric rank-one tensors. More precisely, there is a matrix $\M{U}$ whose $r$th column is denoted by $\V{u}_r$, such that $\T{X} \approx \sum_{r=1}^R \V{u}_r \circ \V{u}_{r} \circ \V{u}_{r}$, where $\circ$ denotes an outer product \cite{Kolda15}. \Cref{alg:cpals} specifies a method to compute symmetric CP decomposition of a $3$-dimensional tensor. $\M{X_{(1)}}(U\odot U)$ is the bottleneck computation of this algorithm and known as the symmetric Matricized-Tensor Times Khatri-Rao Product (MTTKRP) in the literature. Here $\M{X_{(1)}}$ denotes the first unfolding matrix of $\T{X}$ and $\odot$ denotes Khatri-Rao product (defined in the next section). The goal of this work is to determine how much data movement is required to perform the $3$-dimensional symmetric MTTKRP in parallel.
 
 \begin{algorithm}
@@ -353,7 +359,36 @@ An $R$-rank symmetric Canonical Polyadic (CP) decomposition of a $3$-dimensional
 \end{algorithm}
 
 
+The main contributions of this work are to:
+\begin{enumerate}
+	\item derive a geometric inequality that bounds the maximum reuse of matrix and tensor elements in the $3$-dimensional symmetric MTTKRP computation;
+	\item establish communication lower bounds for the parallel load balanced $3$-dimensional symmetric MTTKRP computation;
+	\item extend triangle block partitioning proposed by Beaumont et al.~\cite{BELV22} and Al Daas et al.~\cite{ABGKRV25} for symmetric matrices to tetrahedral block partitioning for 3-dimensional symmetric tensors;
+	\item present and analyze algorithms whose communication costs exactly match the leading terms of the lower bounds.
+\end{enumerate}
 
+
+\todo[inline]{SK: Add a summary of this work and provide an outline of the article.}
+
+
+
+
+%The main contributions of this paper are to
+%\begin{enumerate}
+%	\item derive a geometric inequality that bounds the maximum reuse of vector elements in a $3$-dimensional symmetric computation;
+%	\item establish communication lower bounds for the parallel load-balanced \sttsv computation;
+%	\item extend triangle block partitioning proposed by Beaumont et al.~\cite{BELV22} and Al Daas et al.~\cite{ABGKRV25} for symmetric matrices to tetrahedral block partitioning for 3-dimensional symmetric tensors; 
+%	\item present and analyze an algorithm whose communication cost exactly matches the leading term of the lower bound.
+%\end{enumerate}
+%
+%
+%To establish communication lower bounds, we employ a geometric inequality to determine the minimal amount of data that a processor requires to perform its share of computation and consider how much data the processor must send or receive.
+%In order to demonstrate that the communication lower bounds are tight, we provide an algorithm where the leading term of the communication cost exactly matches that of the lower bound. 
+%We extend the triangle block partition scheme proposed by Beaumont et al.~\cite{BELV22} and Al Daas et al.~\cite{ABGKRV25} for the lower triangle of symmetric matrices to a tetrahedral partition of the lower tetrahedron of 3-dimensional symmetric tensors. Our algorithm uses tetrahedral blocks to exploit the symmetry. To generate tetrahedral block partitions, we rely on Steiner systems that are collections of equally sized subsets of indices where three distinct indices appear in exactly one subset.
+%We use an owner-compute rule, assigning all computations involving elements in a block of the tensor to the processor that owns that block, ensuring that no tensor data needs to be communicated and only the input and output vectors need to be exchanged.
+%
+%The rest of the paper is organized as follows. \Cref{sec:relatedwork} reviews previous work on communication lower bounds and optimal algorithms for some linear algebra computations. In \Cref{sec:notations}, we introduce our notations and preliminaries for the \sttsv computation. We present some key new results in \Cref{sec:fundamental}, which we use to establish communication lower bounds in \Cref{sec:bounds}. We explain tetrahedral block partitioning in \Cref{sec:tbc} and present a communication optimal algorithm for \sttsv in \Cref{sec:algo:3d}. Finally, we discuss conclusions and future perspectives in \Cref{sec:conclusion}.
+%
 
 
 
@@ -1216,10 +1251,20 @@ We set $p_1=\left(\frac{n^2}{2^3R}\right)^{3/5}\cdot P^{3/5}$ and $p_2=\left(\fr
 \section{Conclusion}
 \label{sec:conclusion}
 
-
+Future work
 \begin{itemize}
-	\item Future work -- $d$-dimensional computations
+	\item Study sequence approach
+	\item Generalize our approach for $d$-dimensional computations
 \end{itemize}
+
+%We focus on \Cref{alg:sttvv:symmetry} that performs $n^2(n+1)/2$ ternary multiplications. Each \arraymul requires $2$ elementary multiplications. Furthermore, an addition and often a multiplication are involved with each \arraymul. Therefore, the algorithm needs to perform a total of approximately $2n^3$ elementary arithmetic operations.  In our approach, we assume that each \arraymul is computed on a single processor, i.e, partial ternary multiplications are not reused across processors. However it is reasonable for an algorithm to break this assumption to improve arithmetic costs by reusing partial results across processors. For example, \sttsv can also be performed in sequence, first $\T{A}\times_2x$ is computed with parallel matrix multiplication and then the result is multiplied with $x$ in parallel to obtain the final output. This approach requires performing a total of $2n^3 + 2n^2$ elementary arithmetic operations. However, by leveraging symmetry, the total number of operations can be reduced by almost half. When $P$ is small ($P\leq n)$, bandwidth cost of the first step is at least $\mathcal{O}(n)$~\cite{ABGKR22}, which is asymptotically larger than that of our algorithm. We plan to study the sequence approach for parallel \sttsv computation in detail in the future.
+%
+%We intend to generalize our results for $d$-dimensional computations. The lower bound arguments can easily be extended for $d$-dimensional \sttsv computations. However, there are no known infinite families of Steiner systems for $s>3$, so constructing partitions for higher dimensions is more challenging. 
+%
+%
+%In our computational model, we assume that  each processor has sufficiently large local memory. Therefore, our algorithm may not be feasible in limited-memory scenarios. We plan to explore parallel algorithms that are communication optimal for such scenarios. 
+
+
 
 %\subsection{Communication lower bounds for the full computation}
 %\begin{theorem}
