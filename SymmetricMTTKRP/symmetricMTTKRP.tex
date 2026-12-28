@@ -617,37 +617,37 @@ We now extend \Cref{lem:simplifiedHBL}  for a symmetric set of points correspond
 	Consider the following optimization problem 
 	$$\min_{\V{x}\in\mathbb{R}^2} x_1 + 2x_2$$
 	such that
-	$x_1^2x_2^3 \geq \frac{1}{6^2}(\frac{n(n-1)(n-2)R}{P})^3,$\\ 
-	$\frac{n(n-1)(n-2)}{6P} \leq x_1 \leq \frac{n(n-1)(n-2)}{6P},$\\
+	$x_1^2x_2^3 \geq \frac{1}{6^2}\left(\frac{n(n-1)(n-2)R}{P}\right)^3,$ 
+	$\frac{n(n-1)(n-2)}{6P} \leq x_1 \leq \frac{n(n-1)(n-2)}{6P},$
 	$\frac{nR}{P} \leq x_2 \leq nR,$
 	where $P,n$, and $R$ are all positive integers greater than or equal to 1.
 	The constraints induce three scenarios for the optimal solution $\V{x}^*$ :
 	\begin{itemize}
-		\item If $1\leq R \leq \frac{(n-1)(n-2)}{2^3}$  and $P\leq \frac{n(n-1)(n-2)}{(2^3 R)^{3/2}}$ then $x_1^* = \frac{n(n-1)(n-2)}{6P}, x_2^* = (\frac{n(n-1)(n-2)}{P})^{1/3}R;$
+		\item If $1\leq R \leq \frac{(n-1)(n-2)}{2^3}$  and $P\leq \frac{n(n-1)(n-2)}{(2^3 R)^{3/2}}$ then $x_1^* = \frac{n(n-1)(n-2)}{6P}, x_2^* = \left(\frac{n(n-1)(n-2)}{P}\right)^{1/3}R;$
 		
 		\item If $\frac{(n-1)(n-2)}{2^3} \leq R \leq n^2$ and $P\leq \frac{2^3nR}{((n-1)(n-2))^{3/2}}$ then $x_1^* = \frac{((n-1)(n-2))^{3/2}}{6}, x_2^* = \frac{nR}{P};$
-		\item If ($1\leq R \leq \frac{(n-1)(n-2)}{2^3}$  and $P > \frac{n(n-1)(n-2)}{(2^3 R)^{3/2}}$) or ($\frac{(n-1)(n-2)}{2^3} \leq R \leq n^2$ and $P > \frac{2^3nR}{((n-1)(n-2))^{3/2}}$) then $x_1^* = \frac{2^{4/5}}{3} (\frac{n(n-1)(n-2)R}{P})^{3/5},  x_2^* =\frac{3x_1^*}{4}$.
+		\item If $\left(1\leq R \leq \frac{(n-1)(n-2)}{2^3}  \text{ and } P > \frac{n(n-1)(n-2)}{(2^3 R)^{3/2}}\right)$ or $\left(\frac{(n-1)(n-2)}{2^3} \leq R \leq n^2 \text{ and } P > \frac{2^3nR}{((n-1)(n-2))^{3/2}}\right)$ then $x_1^* = \frac{2^{4/5}}{3} \left(\frac{n(n-1)(n-2)R}{P}\right)^{3/5},  x_2^* =\frac{3x_1^*}{4}$.
 	\end{itemize}
 	This can be visualized as follows:\\
 %	\todo[inline]{complete the visualization part}
 	Case I: $1\leq R \leq \frac{(n-1)(n-2)}{2^3}$\\
 	\begin{center}
-		\begin{tikzpicture}[scale=0.5, every node/.style={transform shape}]
+		\begin{tikzpicture}[scale=0.75, every node/.style={transform shape}]
 		\draw [->, thick] (-0.1,0) -- (16,0) node [below right,pastelgreen,scale=2] {$P$};
-		\draw (0, 0.1) -- node [below, pastelred, scale=2]{$1$}(0,-0.1);
-		\draw (8, 0.1) -- node [below, pastelred, scale=2]{$\frac{n(n-1)(n-2)}{(2^3 R)^{3/2}}$}(8,-0.1);	
-		\node[align=left,below,scale=1.5] at (3.5, -0.4) {$x_1^*=\frac{n(n-1)(n-2)}{6P}$\\ $x_2^*=(\frac{n(n-1)(n-2)}{P})^{1/3}R$};
-		\node[align=left,below,scale=1.5] at (12.5, -0.6) {$x_1^*=\frac{2^{4/5}}{3} (\frac{n(n-1)(n-2)R}{P})^{3/5}$\\ $x_2^*=\frac{3x_1^*}{4}$};
+		\draw (0, 0.1) -- node [below, pastelred, scale=1.5]{$1$}(0,-0.1);
+		\draw (8, 0.1) -- node [below, pastelred, scale=1.5]{$\frac{n(n-1)(n-2)}{(2^3 R)^{3/2}}$}(8,-0.1);	
+		\node[align=left,below,scale=1.25] at (3.5, -0.4) {$x_1^*=\frac{n(n-1)(n-2)}{6P}$\\ $x_2^*=\left(\frac{n(n-1)(n-2)}{P}\right)^{1/3}R$};
+		\node[align=left,below,scale=1.25] at (12.5, -0.6) {$x_1^*=\frac{2^{4/5}}{3} \left(\frac{n(n-1)(n-2)R}{P}\right)^{3/5}$\\ $x_2^*=\frac{3x_1^*}{4}$};
 		\end{tikzpicture}
 	\end{center}
 	Case II: $\frac{(n-1)(n-2)}{2^3} \leq R \leq n^2$\\
 	\begin{center}
-		\begin{tikzpicture}[scale=0.5, every node/.style={transform shape}]
+		\begin{tikzpicture}[scale=0.75, every node/.style={transform shape}]
 		\draw [->, thick] (-0.1,0) -- (16,0) node [below right,pastelgreen,scale=2] {$P$};
-		\draw (0, 0.1) -- node [below, pastelred, scale=2]{$1$}(0,-0.1);
-		\draw (8, 0.1) -- node [below, pastelred, scale=2]{$\frac{2^3nR}{((n-1)(n-2))^{3/2}}$}(8,-0.1);	
-		\node[align=left,below,scale=1.5] at (3.5, -0.4) {$x_1^*=\frac{((n-1)(n-2))^{3/2}}{6}$\\ $x_2^*=\frac{nR}{P}$};
-		\node[align=left,below,scale=1.5] at (12.5, -0.6) {$x_1^*=\frac{2^{4/5}}{3} (\frac{n(n-1)(n-2)R}{P})^{3/5}$\\ $x_2^*=\frac{3x_1^*}{4}$};
+		\draw (0, 0.1) -- node [below, pastelred, scale=1.5]{$1$}(0,-0.1);
+		\draw (8, 0.1) -- node [below, pastelred, scale=1.5]{$\frac{2^3nR}{((n-1)(n-2))^{3/2}}$}(8,-0.1);	
+		\node[align=left,below,scale=1.25] at (3.5, -0.4) {$x_1^*=\frac{((n-1)(n-2))^{3/2}}{6}$\\ $x_2^*=\frac{nR}{P}$};
+		\node[align=left,below,scale=1.25] at (12.5, -0.6) {$x_1^*=\frac{2^{4/5}}{3} \left(\frac{n(n-1)(n-2)R}{P}\right)^{3/5}$\\ $x_2^*=\frac{3x_1^*}{4}$};
 		\end{tikzpicture}
 	\end{center}
 
@@ -680,15 +680,15 @@ We now extend \Cref{lem:simplifiedHBL}  for a symmetric set of points correspond
 	\label{thm:memindeplb}
 	Consider the symmetric MTTKRP computation, $\M{V}=\M{X}_{(1)} (U\odot U)$, where $\M{U}$ and $\M{V}$ are matrices of dimensions $n \times R$ and $\M{X}_{(1)}$, which is the $1$st unfolding matrix of symmetric tensor $\T{X}$, has dimensions $n\times n^2$. 
 	Suppose a parallel atomic algorithm using $P$ processors begins with one copy of $\M{U}$ and the strict lower tetrahedron of $\T{X}$, and ends with one copy of $\M{V}$. 
-	If each processor performs the ternary multiplications associated with $1/P$th of the points in the iteration space involving the strict lower tetrahedron of $\T{X}$, then at least one processor must communicate at least $W$ words of data where 
+	If each processor performs the ternary multiplications associated with $1/P$th of the points in the iteration space involving the strict lower tetrahedron of $\T{X}$, then at least one processor must communicate at least $W$ words of data where {\small
 	$$W= \begin{cases}
-	\quad 2(\frac{n(n-1)(n-2)}{P})^{1/3}R - 2\frac{nR}{P} &\text{ if } \quad 1\leq R \leq \frac{(n-1)(n-2)}{2^3}  \text{ and } P\leq \frac{n(n-1)(n-2)}{(2^3 R)^{3/2}}\\
-	\quad \frac{((n-1)(n-2))^{3/2}}{6} - \frac{n(n-1)(n-2)}{6P} &\text{ if } \quad \frac{(n-1)(n-2)}{2^3} \leq R \leq n^2 \text{ and } P\leq \frac{2^3nR}{((n-1)(n-2))^{3/2}}\\
-	\quad \frac{5}{2^{1/5}\cdot 3} (\frac{n(n-1)(n-2)R}{P})^{3/5}  - \frac{n(n-1)(n-2)}{6P} - 2\frac{nR}{P} &\text{ if } \quad (1\leq R \leq \frac{(n-1)(n-2)}{2^3}  \text {and } P > \frac{n(n-1)(n-2)}{(2^3 R)^{3/2}}) \text{ or } (\frac{(n-1)(n-2)}{2^3} \leq R \leq n^2 \text{ and } P > \frac{2^3nR}{((n-1)(n-2))^{3/2}})\\
-	\end{cases}.$$
+	 2\left(\frac{n(n-1)(n-2)}{P}\right)^{1/3}R - 2\frac{nR}{P} &\text{ if } \quad 1\leq R \leq \frac{(n-1)(n-2)}{2^3}  \text{ and } P\leq \frac{n(n-1)(n-2)}{(2^3 R)^{3/2}}\\
+	 \frac{((n-1)(n-2))^{3/2}}{6} - \frac{n(n-1)(n-2)}{6P} &\text{ if } \quad \frac{(n-1)(n-2)}{2^3} \leq R \leq n^2 \text{ and } P\leq \frac{2^3nR}{((n-1)(n-2))^{3/2}}\\
+	 \frac{5}{3\cdot2^{1/5}} \left(\frac{n(n-1)(n-2)R}{P}\right)^{3/5}  - \frac{n(n-1)(n-2)}{6P} - 2\frac{nR}{P} &\text{ if } \quad \left(1\leq R \leq \frac{(n-1)(n-2)}{2^3}  \text {and } P > \frac{n(n-1)(n-2)}{(2^3 R)^{3/2}}\right) \text{ or }\\ & \qquad\quad\left(\frac{(n-1)(n-2)}{2^3} \leq R \leq n^2 \text{ and } P > \frac{2^3nR}{((n-1)(n-2))^{3/2}}\right)\\
+	\end{cases}.$$}
 	
 \end{theorem}
-\todo[inline]{Verify the expression for the last case.}
+%\todo[inline]{Verify the expression for the last case.}
 
 
 \begin{proof}
@@ -774,7 +774,7 @@ In this case, there are $|\Sigma|= \frac{(q^2+1)q^2(q^2-1)}{(q+1)q(q-1)} = q(q^2
 
 \section{Parallel Algorithms}
 \label{sec:algorithms}
-We present three algorithms whose communication costs exactly match the leading order terms of the lower bounds of \Cref{sec:lb:symmMTTKRP}. We call the algorithms 1D, 3D, or 4D based on the number of dimensions of the iteration space that are partitioned. A 1D algorithm partitions the computation only in the dimension of size $r$ with a 1D processor grid. Similarly, a 3D algorithm partitions the computation in all dimensions of $n$ using a 3D processor grid. A 4D algorithm partitions all dimensions using a 4D processor grid, and employs the corresponding 3D algorithm multiple times for different subsets of the $r$ dimension. We select the algorithm and processor grid based on the relative sizes of $n$, $r$, and $P$ to achieve communication optimality. In all our algorithms, each processor stores roughly $1/P$th of each input at the beginning of the computation and $1/P$th of the output at the end. Each algorithm works with a chunk of contiguous elements to maximize local data reuse.   
+We present three algorithms whose communication costs exactly match the leading order terms of the lower bounds of \Cref{sec:lb:symmMTTKRP}. We call the algorithms 1D, 3D, or 4D based on the number of dimensions of the iteration space that are partitioned. A 1D algorithm partitions the computation only in the dimension of size $R$ with a 1D processor grid. Similarly, a 3D algorithm partitions the computation in all dimensions of $n$ using a 3D processor grid. A 4D algorithm partitions all dimensions using a 4D processor grid, and employs the corresponding 3D algorithm multiple times for different subsets of the $R$ dimension. We select the algorithm and processor grid based on the relative sizes of $n$, $R$, and $P$ to achieve communication optimality. In all our algorithms, each processor stores roughly $1/P$th of each input at the beginning of the computation and $1/P$th of the output at the end. Each algorithm works with a chunk of contiguous elements to maximize local data reuse.   
 
 
 
@@ -1260,7 +1260,7 @@ Future work
 	\item Study sequence approach
 	\item Generalize our approach for $d$-dimensional computations
 \end{itemize}
-
+\newpage
 %We focus on \Cref{alg:sttvv:symmetry} that performs $n^2(n+1)/2$ ternary multiplications. Each \arraymul requires $2$ elementary multiplications. Furthermore, an addition and often a multiplication are involved with each \arraymul. Therefore, the algorithm needs to perform a total of approximately $2n^3$ elementary arithmetic operations.  In our approach, we assume that each \arraymul is computed on a single processor, i.e, partial ternary multiplications are not reused across processors. However it is reasonable for an algorithm to break this assumption to improve arithmetic costs by reusing partial results across processors. For example, \sttsv can also be performed in sequence, first $\T{A}\times_2x$ is computed with parallel matrix multiplication and then the result is multiplied with $x$ in parallel to obtain the final output. This approach requires performing a total of $2n^3 + 2n^2$ elementary arithmetic operations. However, by leveraging symmetry, the total number of operations can be reduced by almost half. When $P$ is small ($P\leq n)$, bandwidth cost of the first step is at least $\mathcal{O}(n)$~\cite{ABGKR22}, which is asymptotically larger than that of our algorithm. We plan to study the sequence approach for parallel \sttsv computation in detail in the future.
 %
 %We intend to generalize our results for $d$-dimensional computations. The lower bound arguments can easily be extended for $d$-dimensional \sttsv computations. However, there are no known infinite families of Steiner systems for $s>3$, so constructing partitions for higher dimensions is more challenging. 
