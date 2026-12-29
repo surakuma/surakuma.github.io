@@ -573,20 +573,27 @@ We now extend \Cref{lem:simplifiedHBL}  for a symmetric set of points correspond
 \end{proof}
 
 
+The following lemma establishes the quasiconvexity of the nonlinear function involved in one of the constraints of our optimization problem.
 
 \begin{lemma}
 	\label{lem:quasiconvex:x23y}
-	The function $g_0(\vc{x}) = L - x^{2/3}y$, for some constant $L$, is quasiconvex in the positive quadrant.
+	The function $g_0(\vc{x}) = L - x_1^{2/3}x_2$, for some constant $L$, is quasiconvex in the positive quadrant.
 \end{lemma}
 \begin{proof}
-	TODO...
+	Let $\vc{x}=(x_1,x_2)$ and $\vc{y}=(y_1,y_2)$ be points in the positive quadrant with $g_0(\vc{y}) \leq g_0(\vc{x})$. Therefore, $y_1^{2/3}y_2 \geq x_1^{2/3}x_2$.
+	
+	As $\frac{y_1}{x_1}$ and $\frac{y_2}{x_2}$ are positive, we obtain the following equation from the inequality of arithmetic and geometric means.
+	\begin{equation}
+	\label{eq:AMGM}
+	\frac15 \left(2\frac{y_1}{x_1}+3\frac{y_2}{x_2}\right) \geq \left(\frac{y_1^2y_2^3}{x_1^2x_2^3}\right)^{1/5} = \left(\frac{y_1^{2/3}y_2}{x_1^{2/3}x_2}\right) \geq 1
+	\end{equation}
+	We have $\nabla g_0(\vc{x}) = \begin{bmatrix} -2\frac{2x_2}{3x_1^{1/3}} & -x_1^{2/3} \end{bmatrix}$, and $\vc{y}-\vc{x}= \begin{bmatrix} y_1-x_1 & y_2-x_2 \end{bmatrix}$. Therefore,
+	\begin{align*}
+	\langle \nabla g_0(\vc{x}), \vc{y}-\vc{x} \rangle &= -\frac23 \frac{x_2y_1}{x_1^{1/3}} + \frac23 x_1^{2/3}x_2 -x_1^{2/3}y_2 +x_1^{2/3}x_2\\
+	&=\frac53 x_1^{3/2}x_2 \left(1-\frac15 \left(2\frac{y_1}{x_1} + 3\frac{y_2}{x_2}\right)\right) \leq 0.\\
+	\end{align*}
+	Where the last inequality follows from \cref{eq:AMGM}. Thus, $g_0$ is quasiconvex in the positive quadrant by \cref{def:quasiconvex}.
 \end{proof}
-
-
-
-
-
-
 
 
 \section{Symmetric MTTKRP Lower Bounds}
