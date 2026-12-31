@@ -337,7 +337,7 @@ Matricized-Tensor Times Khatri-Rao Product (MTTKRP) is a key computation in algo
 \label{sec:intro}
 Symmetry allows us to work with fewer unique entries of matrices and tensors. For example, a symmetric matrix has roughly half as many unique entries  as a non-symmetric one. Exploiting symmetry can also reduce the required number of operations of certain computations by skipping redundant work. Recent studies further demonstrate that symmetric matrix computations can achieve reduced communication costs by exploiting symmetry on both sequential and parallel machines~\cite{BELV22,BDELV22,ABGKR23,ABGKRV25}.
 
-These savings can grow substantially for a $d$-dimensional symmetric tensor of dimensions $n\times n\times \cdot \times n$, which has approximately $\frac{n^d}{d!}$ unique entries. We consider a symmetric tensor entry to be invariant under permutation of its indices. Such a tensor is also referred to as fully symmetric in the literature. In this work, we focus on a computation involving a $3$-dimensional symmetric tensor.
+These savings can grow substantially for a $d$-dimensional symmetric tensor of dimensions $n\times n\times \cdots \times n$, which has approximately $\frac{n^d}{d!}$ unique entries. We consider a symmetric tensor entry to be invariant under permutation of its indices. Such a tensor is also referred to as fully symmetric or supersymmetric. In this work, we focus on a computation involving a $3$-dimensional symmetric tensor.
 
 
 
@@ -455,7 +455,7 @@ We present a direct way to perform symmetric MTTKRP in \Cref{alg:symmMTTKRP:naiv
 
 
 
-A parallel atomic symmetric MTTKRP algorithm computes each \emph{\arraymul} on one processor. This implies that while computing a single \arraymul all $3$ inputs are accessed on that processor. This assumption is necessary for our communication lower bounds. We focus only on parallel atomic algorithms for symmetric MTTKRP that perform $n^2(n+1)/2$ \arraymul operations. It is reasonable for an algorithm to break our assumption as it restricts partial reuse across processors. For instance, one way to compute $\M{X_{(1)}} (\M{U}\odot \M{U})$ is to first compute $\M{U}\odot \M{U}$ and then perform a matrix multiplication of $\M{X_{(1)}}$ and the result. Minimum data transfer cost of this approach is $\mathcal{O}(n^2R/P)^{2/3}$~\cite{ABGKR22}. We show in \Cref{sec:symmMTTKRP} that the cost of our approach is asymptotically better.  
+A parallel atomic symmetric MTTKRP algorithm computes each \emph{\arraymul} on one processor. This implies that while computing a single \arraymul all $3$ inputs are accessed on that processor. This assumption is necessary for our communication lower bounds. We focus only on parallel atomic algorithms for symmetric MTTKRP that perform $n^2(n+1)R/2$ \arraymul operations. It is reasonable for an algorithm to break our assumption as it restricts partial reuse across processors. For instance, one way to compute $\M{X_{(1)}} (\M{U}\odot \M{U})$ is to first compute $\M{U}\odot \M{U}$ and then perform a matrix multiplication of $\M{X_{(1)}}$ and the result. Minimum data transfer cost of this approach is $\mathcal{O}(n^3R/P)^{2/3}$~\cite{ABGKR22}. We show in \Cref{sec:algorithms} that the cost of our approach is asymptotically better.  
 
 \subsection{Computation Model}
 \label{sec:model}
