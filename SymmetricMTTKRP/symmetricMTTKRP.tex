@@ -359,37 +359,21 @@ An $R$-rank symmetric Canonical Polyadic (CP) decomposition of a $3$-dimensional
 \end{algorithm}
 
 
+We derive a geometric inequality to determine the minimum amount of data required by a processor to perform its share of the computation. We employ this inequality to establish communication lower bounds. We provide three algorithms and select the appropriate algorithm based on the relative sizes of $n$, $R$, and $P$. The leading terms of the communication costs of our algorithms exactly match the lower bounds.
+
+We extend the triangle block partition schemes proposed by Beaumont et al.~\cite{BELV22} and Al Daas et al.~\cite{ABGKRV25} for the lower triangle of symmetric matrices to a tetrahedral block partition scheme for the lower tetrahedron of $3$-dimensional symmetric tensors. We employ these tetrahedral blocks in our algorithms to exploit symmetry. We use Steiner systems, which are collections of equally sized subsets of indices in which every set of three distinct indices appears in exactly one subset, to generate tetrahedral block partitions.
+
+%We use finite geometries to obtain partitions for our algorithms. 
+
 The main contributions of this work are to:
 \begin{enumerate}
-	\item derive a geometric inequality that bounds the maximum reuse of matrix and tensor elements in the $3$-dimensional symmetric MTTKRP computation;
+	\item derive a geometric inequality that determines the minimum amount of data required to perform a portion of the $3$-dimensional symmetric MTTKRP computation;
 	\item establish communication lower bounds for the parallel load balanced $3$-dimensional symmetric MTTKRP computation;
 	\item extend triangle block partitioning proposed by Beaumont et al.~\cite{BELV22} and Al Daas et al.~\cite{ABGKRV25} for symmetric matrices to tetrahedral block partitioning for 3-dimensional symmetric tensors;
 	\item present and analyze algorithms whose communication costs exactly match the leading terms of the lower bounds.
 \end{enumerate}
 
-
-\todo[inline]{SK: Add a summary of this work and provide an outline of the article.}
-
-
-
-
-%The main contributions of this paper are to
-%\begin{enumerate}
-%	\item derive a geometric inequality that bounds the maximum reuse of vector elements in a $3$-dimensional symmetric computation;
-%	\item establish communication lower bounds for the parallel load-balanced \sttsv computation;
-%	\item extend triangle block partitioning proposed by Beaumont et al.~\cite{BELV22} and Al Daas et al.~\cite{ABGKRV25} for symmetric matrices to tetrahedral block partitioning for 3-dimensional symmetric tensors; 
-%	\item present and analyze an algorithm whose communication cost exactly matches the leading term of the lower bound.
-%\end{enumerate}
-%
-%
-%To establish communication lower bounds, we employ a geometric inequality to determine the minimal amount of data that a processor requires to perform its share of computation and consider how much data the processor must send or receive.
-%In order to demonstrate that the communication lower bounds are tight, we provide an algorithm where the leading term of the communication cost exactly matches that of the lower bound. 
-%We extend the triangle block partition scheme proposed by Beaumont et al.~\cite{BELV22} and Al Daas et al.~\cite{ABGKRV25} for the lower triangle of symmetric matrices to a tetrahedral partition of the lower tetrahedron of 3-dimensional symmetric tensors. Our algorithm uses tetrahedral blocks to exploit the symmetry. To generate tetrahedral block partitions, we rely on Steiner systems that are collections of equally sized subsets of indices where three distinct indices appear in exactly one subset.
-%We use an owner-compute rule, assigning all computations involving elements in a block of the tensor to the processor that owns that block, ensuring that no tensor data needs to be communicated and only the input and output vectors need to be exchanged.
-%
-%The rest of the paper is organized as follows. \Cref{sec:relatedwork} reviews previous work on communication lower bounds and optimal algorithms for some linear algebra computations. In \Cref{sec:notations}, we introduce our notations and preliminaries for the \sttsv computation. We present some key new results in \Cref{sec:fundamental}, which we use to establish communication lower bounds in \Cref{sec:bounds}. We explain tetrahedral block partitioning in \Cref{sec:tbc} and present a communication optimal algorithm for \sttsv in \Cref{sec:algo:3d}. Finally, we discuss conclusions and future perspectives in \Cref{sec:conclusion}.
-%
-
+The remainder of the paper is organized as follows. \Cref{sec:relatedwork} describes previous work on communication lower bounds and optimal algorithms for some matrix and tensor computations. In \Cref{sec:notations}, we present our notation and preliminaries for the $3$-dimensional symmetric MTTKRP computation. We present some new results in \Cref{sec:fundamental} that we use to establish communication lower bounds in \Cref{sec:lb:symmMTTKRP}. We describe tetrahedral block partitioning in \Cref{sec:tbc} and present our algorithms in \Cref{sec:algorithms}. Finally, we discuss conclusions and perspectives in \Cref{sec:conclusion}.  
 
 
 
