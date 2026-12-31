@@ -1245,17 +1245,16 @@ We set $p_1=\left(\frac{n^2}{2^3R}\right)^{3/5}\cdot P^{3/5}$ and $p_2=\left(\fr
 
 \section{Conclusion}
 \label{sec:conclusion}
+We establish communication lower bounds for the parallel load balanced $3$-dimensional symmetric MTTKRP computation. The lower bound on accessed data is formulated as the solution of a constrained optimization problem. One of the constraints is obtained by manipulating the symmetric iteration space and deriving a relation between the  number of iteration points and the required data accesses. We also present three algorithms. By judiciously selecting the appropriate algorithm based on the relative sizes of $n$, $R$ and $P$, we show that our algorithms are communication optimal. We extend the triangle block partition schemes proposed by Beaumont et al.~\cite{BELV22} and Al Daas et al.~\cite{ABGKRV25} for the lower triangle of symmetric matrices to a tetrahedral block partition scheme for the lower tetrahedron of $3$-dimensional symmetric tensors. Our algorithms exploit symmetry and reduce data accesses within matrices using these tetrahedral blocks. We use Steiner systems, which are based on finite geometries, to obtain tetrahedral block partitions.
 
-Future work
-\begin{itemize}
-	\item Study sequence approach
-	\item Generalize our approach for $d$-dimensional computations
-\end{itemize}
-\newpage
-%We focus on \Cref{alg:sttvv:symmetry} that performs $n^2(n+1)/2$ ternary multiplications. Each \arraymul requires $2$ elementary multiplications. Furthermore, an addition and often a multiplication are involved with each \arraymul. Therefore, the algorithm needs to perform a total of approximately $2n^3$ elementary arithmetic operations.  In our approach, we assume that each \arraymul is computed on a single processor, i.e, partial ternary multiplications are not reused across processors. However it is reasonable for an algorithm to break this assumption to improve arithmetic costs by reusing partial results across processors. For example, \sttsv can also be performed in sequence, first $\T{A}\times_2x$ is computed with parallel matrix multiplication and then the result is multiplied with $x$ in parallel to obtain the final output. This approach requires performing a total of $2n^3 + 2n^2$ elementary arithmetic operations. However, by leveraging symmetry, the total number of operations can be reduced by almost half. When $P$ is small ($P\leq n)$, bandwidth cost of the first step is at least $\mathcal{O}(n)$~\cite{ABGKR22}, which is asymptotically larger than that of our algorithm. We plan to study the sequence approach for parallel \sttsv computation in detail in the future.
-%
-%We intend to generalize our results for $d$-dimensional computations. The lower bound arguments can easily be extended for $d$-dimensional \sttsv computations. However, there are no known infinite families of Steiner systems for $s>3$, so constructing partitions for higher dimensions is more challenging. 
-%
+
+We are interested to generalize our results to $d$-dimensional computations. The lower bound arguments can be straightforwardly extended to  $d$-dimensional symmetric MTTKRP computations. However, there are no known infinite families of Steiner systems for $e>3$; therefore, it is challenging to construct partitions for higher dimensions.
+
+
+
+We focus on \Cref{alg:symmMTTKRP:symmetry} that performs roughly $n^2(n+1)R/2$ ternary multiplications. Each \arraymul requires $2$ elementary multiplications. Furthermore, an addition and often a multiplication are involved with each \arraymul. Therefore, the algorithm needs to perform a total of approximately $2n^3R$ elementary arithmetic operations. We assume that each \arraymul is performed on a single processor, i.e, partial ternary multiplications are not reused across processors. However it is reasonable for an algorithm to relax this assumption and reuse partial results across processors. For example, $\M{X_{(1)}} (\M{U}\odot \M{U})$ can also be obtained by first computing  $\M{U}\odot \M{U}$ and then performing a matrix multiplication of $\M{X_{(1)}}$ and the result. This approach requires a total of approximately $2n^3R$ elementary arithmetic operations. However, by leveraging symmetry, the total number of operations can be reduced by almost half. The minimum data transfer cost of this approach is $\mathcal{O}(n^2R/P)^{2/3}$~\cite{ABGKR22}, which is asymptotically larger than that of our approach. We plan to study such approaches to perform $\M{X_{(1)}} (\M{U}\odot \M{U})$ computation in detail in the future.  
+
+
 %
 %In our computational model, we assume that  each processor has sufficiently large local memory. Therefore, our algorithm may not be feasible in limited-memory scenarios. We plan to explore parallel algorithms that are communication optimal for such scenarios. 
 
