@@ -178,7 +178,7 @@
 %% The "title" command has an optional parameter,
 %% allowing the author to define a "short title" to be used in page headers.
 \title[Communication Optimal Algorithms for Symmetric MTTKRP]{Communication Optimal Algorithms for Parallel Symmetric Matricized-Tensor Times Khatri-Rao Product}
-\titlenote{A preliminary version of this work, the Brief Announcement article~\cite{ABGKRV-SPAA2025}, studies the parallel communication cost of multiplying the same vector along two modes of a $3$-dimensional symmetric tensor. The problem considered in that article corresponds to a special case of the present work in which the associated CP rank is $1$.}
+\titlenote{A preliminary version of this work, the Brief Announcement article (Ballard et al., SPAA '25) ~\cite{ABGKRV-SPAA2025}, studies the parallel communication cost of multiplying the same vector along two modes of a $3$-dimensional symmetric tensor. The problem considered in that article corresponds to a special case of the present work in which the associated CP rank is $1$.}
 
 
 
@@ -231,42 +231,7 @@
 %A preliminary version of this work, the Brief Announcement article~\cite{ABGKRV-SPAA2025}, focuses on the parallel communication cost of multiplying the same vector along two modes of a $3$-dimensional symmetric tensor. That can be viewed as a special case of the present work where the associated CP rank is $1$.
 
 
-%
-%\author{Lars Th{\o}rv{\"a}ld}
-%\affiliation{%
-%	\institution{The Th{\o}rv{\"a}ld Group}
-%	\city{Hekla}
-%	\country{Iceland}}
-%\email{larst@affiliation.org}
-%
-%\author{Valerie B\'eranger}
-%\affiliation{%
-%	\institution{Inria Paris-Rocquencourt}
-%	\city{Rocquencourt}
-%	\country{France}
-%}s
-%
-%\author{Aparna Patel}
-%\affiliation{%
-%	\institution{Rajiv Gandhi University}
-%	\city{Doimukh}
-%	\state{Arunachal Pradesh}
-%	\country{India}}
-%
-%\author{Huifen Chan}
-%\affiliation{%
-%	\institution{Tsinghua University}
-%	\city{Haidian Qu}
-%	\state{Beijing Shi}
-%	\country{China}}
-%
-%\author{Charles Palmer}
-%\affiliation{%
-%	\institution{Palmer Research Laboratories}
-%	\city{San Antonio}
-%	\state{Texas}
-%	\country{USA}}
-%\email{cpalmer@prl.com}
+
 
 
 %%
@@ -382,7 +347,7 @@ The remainder of the paper is organized as follows. \Cref{sec:relatedwork} descr
 \label{sec:relatedwork}
 There are several studies on establishing communication lower bounds for linear algebra computations. The first bounds were proposed by Hong and Kung~\cite{HK81} for various computations by analyzing their computation graphs for a sequential machine. Aggarwal et al.~\cite{ACS90} extended their work and derived parallel communication lower bounds for matrix multiplication. Irony et al.~\cite{IRONY:JPDC04} reproduced the same parallel bounds using a simplified approach based on the Loomis-Whitney inequality~\cite{LW49}. Ballard et al.~\cite{Ballard:3NL} employed the Loomis-Whitney inequality to derive sequential and parallel communication lower bounds for all linear algebra computations that can be expressed with three nested loops. Christ et al.~\cite{Christ:EECS-2013-61} generalized the Loomis-Whitney inequality for arbitrary loop nesting. We apply their inequality to derive  communication lower bounds in \Cref{sec:lb:symmMTTKRP}.
 
-There are relatively few studies on communication lower bounds for computations involving tensors. Ballard et al.~\cite{BKR18,BR20,ABGKR24} established communication lower bounds for the Matricized-Tensor Times Khatri-Rao Product (MTTKRP) and Multiple Tensor Times Matrix (Multi-TTM) computations using the generalized inequality of Christ et al.~\cite{Christ:EECS-2013-61}. Ziogas et al.~\cite{ZKBSH22} improved the leading order constant for the sequential and memory dependent parallel lower bounds for MTTKRP, assuming that the iteration points of the computation are processed in a hyperrectangle shape. Solomnik et al.~\cite{Solomonik:SISC:2021} established communication lower bounds for symmetric tensor contractions.
+There are relatively few studies on communication lower bounds for computations involving tensors. Ballard et al.~\cite{BKR18,BR20,ABGKR24} established communication lower bounds for the Matricized-Tensor Times Khatri-Rao Product (MTTKRP) and Multiple Tensor Times Matrix (Multi-TTM) computations using the generalized inequality of Christ et al.~\cite{Christ:EECS-2013-61}. Ziogas et al.~\cite{ZKBSH22} improved the leading order constants for the sequential and memory dependent parallel lower bounds for MTTKRP, assuming that the iteration points of the computation are processed in a hyperrectangle shape. Solomnik et al.~\cite{Solomonik:SISC:2021} established communication lower bounds for symmetric tensor contractions.
 
 
  
@@ -455,12 +420,12 @@ We present a direct way to perform symmetric MTTKRP in \Cref{alg:symmMTTKRP:naiv
 
 
 
-A parallel atomic symmetric MTTKRP algorithm computes each \emph{\arraymul} on one processor. This implies that while computing a single \arraymul all $3$ inputs are accessed on that processor. This assumption is necessary for our communication lower bounds. We focus only on parallel atomic algorithms for symmetric MTTKRP that perform $n^2(n+1)R/2$ \arraymul operations. It is reasonable for an algorithm to break our assumption as it restricts partial reuse across processors. For instance, one way to compute $\M{X_{(1)}} (\M{U}\odot \M{U})$ is to first compute $\M{U}\odot \M{U}$ and then perform a matrix multiplication of $\M{X_{(1)}}$ and the result. Minimum data transfer cost of this approach is $\mathcal{O}(n^3R/P)^{2/3}$~\cite{ABGKR22}. We show in \Cref{sec:algorithms} that the cost of our approach is asymptotically better.  
+A parallel atomic symmetric MTTKRP algorithm computes each \emph{\arraymul} on one processor. This implies that while computing a single \arraymul all $3$ inputs are accessed on that processor. This assumption is necessary for our communication lower bounds. We focus only on parallel atomic algorithms for symmetric MTTKRP that perform $n^2(n+1)R/2$ \arraymul operations. It is reasonable for an algorithm to break our assumption as it restricts partial reuse across processors. For instance, one way to compute $\M{X_{(1)}} (\M{U}\odot \M{U})$ is to first compute $\M{U}\odot \M{U}$ and then perform a matrix multiplication of $\M{X_{(1)}}$ and the result. The minimum data transfer cost of this approach is $\mathcal{O}\left((n^3R/P)^{2/3}\right)$~\cite{ABGKR22}. We show in \Cref{sec:algorithms} that the cost of our approach is asymptotically better.  
 
 \subsection{Computation Model}
 \label{sec:model}
 We use the $\alpha-\beta-\gamma$ computation model \cite{Thakur:CollectiveCommunications:2005,Chan:CollectiveCommunications:2007} on $P$ processors, where $\alpha$, $\beta$ and $\gamma$ represent the per-message latency cost, per-word bandwidth cost and per-operation arithmetic
-cost, respectively. Each processor operates on data of its local memory. It performs communication to access data residing in the local memories of other processor. We assume that the network is fully connected and bidirectional, and each processor can send and receive at most one message at a time. Communication refers to the send and receive operations performed by processors. The communication cost depends on the number of messages (latency cost) and the volume of communication (bandwidth cost). For large messages, the bandwidth cost usually dominates the latency cost. Therefore, we mainly focus on minimizing the bandwidth cost of algorithms in this work. The communication cost of an algorithm is defined as the cost along the critical path. We assume that the local memory size of each processor is large. This is known as the memory-independent scenario in the literature.
+cost, respectively. Each processor operates on data of its local memory. It performs communication to access data residing in the local memories of other processors. We assume that the network is fully connected and bidirectional, and each processor can send and receive at most one message at a time. Communication refers to the send and receive operations performed by processors. The communication cost depends on the number of messages (latency cost) and the volume of communication (bandwidth cost). For large messages, the bandwidth cost usually dominates the latency cost. Therefore, we mainly focus on minimizing the bandwidth cost of algorithms in this work. The communication cost of an algorithm is defined as the cost along the critical path. We assume that the local memory size of each processor is large. This is known as the memory-independent scenario in the literature.
 
 
 
@@ -472,10 +437,10 @@ Our parallel algorithms in \Cref{sec:algorithms} employ  \Call{All-to-All}{} and
 
 \section{Fundamental Results}
 \label{sec:fundamental}
-
+We present results here that we use in \Cref{sec:lb:symmMTTKRP} to solve our optimization problem and establish communication lower bounds.
 \subsection{Existing Results}
 \label{sec:fundamental:existingResults}
-The following lemma is proved in \cite{Christ:EECS-2013-61} but we use the statement from~\cite[Lemma 4.1]{BKR18}.
+We now present some existing definitions and results. The following lemma is proved in \cite{Christ:EECS-2013-61} but we use the statement from~\cite[Lemma 4.1]{BKR18}.
 \begin{lemma}
 	\label{lem:hbl}
 	Consider any positive integers $\ell$ and $m$ and any $m$ projections $\phi_j:\mathbb{Z}^\ell\rightarrow\mathbb{Z}^{\ell_j}$ ($\ell_j\leq \ell$), each of which extracts $\ell_j$ coordinates $S_j\subseteq [\ell]$ and forgets the $\ell-\ell_j$ others.
@@ -487,7 +452,7 @@ The following lemma is proved in \cite{Christ:EECS-2013-61} but we use the state
 	\vspace*{-0.15cm}$$ |F| \leq \prod_{j\in [m]}|\phi_j(F)|^{s_j}\text.$$
 \end{lemma}
 
-We now present some definitions and results that we use in \Cref{sec:symmMTTKRP} to analytically solve our optimization problems.
+%We now present some definitions and results that we use in \Cref{sec:symmMTTKRP} to analytically solve our optimization problems.
 
 \begin{definition}[{\cite[eq. (3.20)]{BV04}}]
 	\label{def:quasiconvex}
@@ -582,14 +547,14 @@ The following lemma establishes the quasiconvexity of the nonlinear function inv
 
 \section{Symmetric MTTKRP Lower Bounds}
 \label{sec:lb:symmMTTKRP}
+We first present \Cref{lem:projlb} that determines the minimum number of elements of the tensor and the matrices a processor must access to perform its share of the computations. We use this lemma to add constraints when formulating the lower bound as an optimization problem. Then, we present the solution to an abstract optimization problem in \Cref{lem:symmMTTKRPOpt} that is used directly to establish communication lower bounds in \Cref{thm:memindeplb}. 
+
 
 
 \begin{lemma}
 	\label{lem:projlb}
 	Consider a parallel algorithm that performs the symmetric MTTKRP computation, $\M{V}=\M{X}_{(1)} (U\odot U)$, where $\M{U}$ and $\M{V}$ are matrices of dimensions $n \times R$ and $\M{X}_{(1)}$, which is the $1$st unfolding matrix of symmetric tensor $\T{X}$, has dimensions $n\times n^2$. Any processor that performs at least $1/P$th of the points in the iteration space involving the strict lower tetrahedron of $\T{X}$ must access at least $nR/P$ elements of each $\M{U}$ and $\M{V}$, and $n(n-1)(n-2)/6P$ elements of the strict lower tetrahedron of $\T{X}$.    
 \end{lemma}
-
-
 
 \begin{proof}
 	The total number of iteration points that must be performed involving lower tetrahedron of $\T{X}$ is $n(n-1)(n-2)R/6$.
@@ -600,7 +565,7 @@ The following lemma establishes the quasiconvexity of the nonlinear function inv
 \end{proof}
 
 
-
+The following lemma is central to our lower bound argument. Here, $x_1$ and $x_2$ denote the number of elements of $\T{X}$ and $\M{U}$,respectively, that the processor needs to access. $x_2$ also denotes the number of elements of $\M{V}$ that the processor modifies. The first constraint follows from \Cref{lem:symmHBL}, while the second and third constraints follow from \Cref{lem:projlb} and the maximum numbers of elements in the tensor and the matrices.
 
 
 \begin{lemma}
@@ -667,6 +632,10 @@ The following lemma establishes the quasiconvexity of the nonlinear function inv
 \end{proof}
 
 
+
+\subsection{Communication Lower Bounds for symmetric MTTKRP}
+We now state the communication lower bounds for $3$-dimensional symmetric MTTKRP computations.
+
 \begin{theorem}
 	\label{thm:memindeplb}
 	Consider the symmetric MTTKRP computation, $\M{V}=\M{X}_{(1)} (U\odot U)$, where $\M{U}$ and $\M{V}$ are matrices of dimensions $n \times R$ and $\M{X}_{(1)}$, which is the $1$st unfolding matrix of symmetric tensor $\T{X}$, has dimensions $n\times n^2$. 
@@ -679,8 +648,6 @@ The following lemma establishes the quasiconvexity of the nonlinear function inv
 	\end{cases}.$$}
 	
 \end{theorem}
-%\todo[inline]{Verify the expression for the last case.}
-
 
 \begin{proof}
 	To begin we note that there are $\frac{n(n-1)(n-2)}{6}$ elements in the strict lower tetrahedron of $\T{X}$ and $nR$ elements each in $\M{U}$ and $\M{V}$.
@@ -728,7 +695,7 @@ In order to partition the lower tetrahedron of a symmetric $3$-dimensional tenso
 	A Steiner $(n, s, e)$-system is a collection $\Sigma$ of subsets of size $s$ from the set $E=\{1,\ldots,n\}$ such that every subset of $E$ of size $e$ is contained in exactly one set from $\Sigma$.
 \end{definition}
 
-While general results on the existence of Steiner systems are due to Keevash~\cite{Keevash2014}, existence results for $s=3$ are due to Wilson~\cite{Wilson1975}.
+While general results on the existence of Steiner systems are due to Keevash~\cite{Keevash2014}, existence results for $e=3$ are due to Wilson~\cite{Wilson1975}.
 
 \begin{theorem}{\cite[Corollary A]{Wilson1975}}
 	\label{thm:divConditions}
@@ -736,7 +703,7 @@ While general results on the existence of Steiner systems are due to Keevash~\ci
 \end{theorem}
 
 
-The following lemmas, which follow directly from Theorem 3.3 of~\cite{crcCombinatorialDesigns1996}, allow us to count the number of subsets in a Steiner $(n,s,3)$ system which share two or 1 element subsets of the original set $E=\{1,\ldots,n\}$.
+The following lemmas, which follow directly from Theorem 3.3 of~\cite{crcCombinatorialDesigns1996}, allow us to count the number of subsets in a Steiner $(n,s,3)$ system which share two or one element subsets of the original set $E=\{1,\ldots,n\}$.
 
 \begin{lemma}
 	\label{lem:countSubsetsContainPair}
@@ -971,7 +938,7 @@ Thus for any $W\subseteq X$, $|N_G(W)| \geq \frac{q(q+1)}{(q+1)}|W|=q|W|$. By~\C
 To obtain $q$ disjoint matchings, we can use maximum cardinality matching algorithms, such as the Ford–Fulkerson algorithm~\cite{Ford87} and the Hopcroft-Karp algorithm~\cite{HK73}, on the transformed graph. 
 
 
-\subparagraph{Data distribution of central diagonal blocks} 
+\paragraph{Data distribution of central diagonal blocks} 
 There are $q^2+1 < P$ central diagonal blocks, so we want to assign $1$ central diagonal block to some processors in such a way that no additional data from the matrices $\M{U}$ and $\M{V}$ is required for the processor to perform the computations associated with the diagonal block.
 To demonstrate that there exists such an assignment, we again apply Hall's Marriage Theorem this time to the graph $G(X,Y,E)$ where $X=\{1,\ldots,q^2+1\}$, $Y=\{1,\ldots,P\}$ and $e=\{(x,y):x\in S_y\}$.
 As $|S_p|=q+1$ for each $p$, therefore each element of $Y$ has $q+1$ edges. Each index appears in $q(q+1)$ sets $S_p$ by~\Cref{lem:countSubsetsContainElement}. Therefore, each element of $X$ has $q(q+1)$ edges. Thus for any $W\subseteq X$, $|N_G(W)| \geq \frac{q(q+1)}{(q+1)}|W|=q|W|$. By~\cref{thm:hall:graphformulation}, a matching can be found.
@@ -1076,7 +1043,7 @@ We use $\Pi$ to denote the set of all processors where $|\Pi|=P=q(q^2+1)$ for a 
 We use $\M{U}_{i}$ to denote the $i$th row block of $\M{U}$, and $\T{A}[i][j][k]$ to denote the block of $\T{A}$ at index $(i,j,k)$.
 To perform the local computation, each processor $p$ must gather $q+1$ row blocks corresponding to the set $S_p$ for the matrix $\M{U}$. 
 The processor owns only the $\M{U}_{i}^{(p)}$ portion of the $\M{U}_{i}$ row block for each $i\in S_p$, therefore it must communicate with the other processors in $Q_i$ to gather the full $\M{U}_{i}$ block. 
-As any processor may communicate to at most $P-1$ processors, we expressed our communication pattern with a \Call{All-to-All}{} collective which is presented in \cref{line:mttkrp:startcommU} to \cref{line:mttkrp:stopcommV}. 
+As any processor may communicate to at most $P-1$ processors, we expressed our communication pattern with an \Call{All-to-All}{} collective which is presented in \cref{line:mttkrp:startcommU} to \cref{line:mttkrp:stopcommU}. 
 Most of the pseudocode involves packing and unpacking of a temporary matrix $\bar{\M{U}}$ to organize the data for communication. 
 Each processor performs its share of local computations (ternary multiplications) in  \cref{line:mttkrp:startcomp} to \cref{line:mttkrp:stopcomp} to compute its partial contributions to $\M{V}$. 
 Then, each processor $p$ must share the partially computed $\M{V}_{i}$ with the other processors in $Q_i$ to obtain the final $\M{V}_{i}^{(p)}$ portion of $\M{V}_{i}$ for each $i\in S_p$. 
@@ -1087,8 +1054,8 @@ The processor $p$ sums all partial results in \cref{line:mttkrp:reduceVi} to obt
 \subsubsection{Computational Cost Analysis}
 \label{sec:algorithms:3d:compcost}
 
-We express the computational cost of the algorithm in terms of number of ternary multiplications performed. 
-Recall that the dimension of each row block of a matrix is $b \times R$, and the dimensions of each block of the symmetric tensor are $b \times b\times b$, where $b==n/(q^2+1)$. 
+We express the computational cost of the algorithm in terms of the number of ternary multiplications performed. 
+Recall that the dimensions of each row block of a matrix are $b \times R$, and the dimensions of each block of the symmetric tensor are $b \times b\times b$, where $b=n/(q^2+1)$. 
 We analyze the amount of computations performed for each type of block of the symmetric tensor. 
 There are $b^3$ strict lower tetrahedral elements of $\T{A}$ in an off-diagonal block, therefore the number of ternary multiplications performed by the algorithm for each block is $3b^3 \cdot R$. 
 There are $b^2(b+1)/2$ lower tetrahedral elements of $\T{A}$ in a non-central diagonal block, of which $b^2(b-1)/2$ are strictly lower tetrahedral elements and $b^2$ are non-central diagonal elements. 
@@ -1151,7 +1118,7 @@ The communication is performed in \cref{line:mttkrp:AlltoAllU} to collect all re
 Each row block of a matrix is shared evenly among $q(q+1)$ processors. 
 Therefore, each participating processor must send $\frac{b}{q(q+1)}R$ words of the block to all other participating processors and receive the same number of words from each of them. 
 For every $p$, $|S_p|=q+1$, therefore each processor owns portions of $q+1$ row blocks of a matrix. 
-Thus, each processor must send  $(q+1)  \frac{b}{q(q+1)}\left(q(q+1) -1\right)R = nR\frac{q+1}{q^2+1} -\frac{nR}{P}$ words and receive the same number of words, in total, for each matrix.
+Thus, each processor must send  $(q+1)  \frac{b}{q(q+1)}R\left(q(q+1) -1\right) = nR\frac{q+1}{q^2+1} -\frac{nR}{P}$ words and receive the same number of words, in total, for each matrix.
 
 In~\Cref{tab:TBP-10-30}, we can observe that processor $1$ does not share any data with processor $26$. 
 This indicates that each processor does not need to communicate to all other processors. 
@@ -1160,10 +1127,10 @@ However, it can be accomplished by directly communicating between source and des
 We will show that it is possible to perform only the required amount of data transfers for each matrix in $(q+1)\left(q(q+1) -1\right) - q\frac{q(q+1)}{2}= \frac{q^3}{2} + \frac{3q^2}{2} -1$ steps.
 
 As each processor owns row blocks of a matrix defined by a tetrahedral block partition, any pair of processors can share at most $2$ row blocks. 
-Any pair of row blocks is present in $q+1$ sets $S_p$ by \Cref{lem:countSubsetsContainPair}, each participating processor will communicate data its data from $2$ row blocks with other participating processors. 
+Any pair of row blocks is present in $q+1$ sets $S_p$ by \Cref{lem:countSubsetsContainPair}, each participating processor will communicate its data from $2$ row blocks with other participating processors. 
 There are $q(q+1)/2$ possible pairs for a $S_p$ set, therefore each processor will communicate $2$ row blocks with $\frac{q(q+1)}{2}(q+1-1) =\frac{q^2(q+1)}{2}$ processors. 
 By~\Cref{thm:proc:boundWords}, all required communication can be performed in $\frac{q^2(q+1)}{2}$ steps, where each processor sends and receives $\frac{q^2(q+1)}{2} \cdot \frac{2b}{q(q+1)}R$ words. 
-The distribution presented in \Cref{tab:TBP-10-30} shows that each processor will communicate $2$ blocks with $18$ processor for each matrix.
+The distribution presented in \Cref{tab:TBP-10-30} shows that each processor will communicate $2$ blocks with $18$ processors for each matrix.
 
 
 Now we determine the number of processors with which a processor will communicate only one row block of each matrix.
@@ -1189,14 +1156,12 @@ Given that $P=q(q^2+1)$, which implies $q\approx P^{1/3}$, the bandwidth cost is
 %\todo[inline]{SK: Replace $S_p$ with another name. Alternatively, we can denote rank by $\rho$.}
 \subsection{4D Parallel Algorithms}
 \label{sec:algorithms:4d}
-When $P$ is sufficiently large, we use a $4D$ algorithm. It is outlined in \Cref{alg:4Dmttkrp}. The algorithm partitions the computation along all four dimensions. Therefore, it requires communication of the tensor and both matrices. The idea of the $4D$ algorithm is to perform the $3D$ algorithm on a portion of $R$ using disjoint sets of processors. The algorithm is communication optimal when $(1\leq R \leq \frac{(n-1)(n-2)}{2^3}  \text {and } P > \frac{n(n-1)(n-2)}{(2^3 R)^{3/2}})$ or $(\frac{(n-1)(n-2)}{2^3} \leq R \leq n^2 \text{ and } P > \frac{2^3nR}{((n-1)(n-2))^{3/2}})$.
-
-
+When $P$ is sufficiently large, we use a $4D$ algorithm. It is outlined in \Cref{alg:4Dmttkrp}. The algorithm partitions the computation along all four dimensions. Therefore, it requires communication of the tensor and both matrices. The idea of the $4D$ algorithm is to perform the $3D$ algorithm on a portion of $R$ using disjoint sets of processors. The algorithm is communication optimal when $\left(1\leq R \leq \frac{(n-1)(n-2)}{2^3}  \text {and } P > \frac{n(n-1)(n-2)}{(2^3 R)^{3/2}}\right)$ or $\left(\frac{(n-1)(n-2)}{2^3} \leq R \leq n^2 \text{ and } P > \frac{2^3nR}{((n-1)(n-2))^{3/2}}\right)$.
 
 
 \subsubsection{Data Distribution and Algorithm}
 \label{sec:algorithms:4d:dataDistribution}
-The algorithm uses a $p_1\times p_2$ grid of processors. It combines the 1D and 3D algorithms by performing the 3D algorithm using $p_1$ processors across each of the $p_2$ slices of processors. Each set of $p_1$ processors works with the full symmetric tensor and the matrices of dimensions $n\times R/p_2$. When $p_2=1$, it exactly reduces to the 3D algorithm. The distribution of the symmetric tensor must be compatible with the 3D tetrahedron block distribution, and the distribution of the matrices must be in row blocks according to the symmetric tensor distribution. Similar to the 3D algorithm, each processor works with approximately $\frac{n^3}{6p_1}$ elements. These elements are distributed evenly among $p_2$ processors at the beginning of the computation. Thus, each processor has approximately $\frac{n^3/(6p_1)}{p_2} = \frac{n^3}{6P}$ elements of the symmetric tensor at the beginning. Each $n\times R/p_2$ portion of the matrices is distributed across $p_1$ processors according to \Cref{sec:3d:assignment:matrices} such that we do not need to communicate the symmetric tensor among these processors. Thus, each processor has $\frac{nR/p_2}{p_1} = \frac{nR}{P}$ elements of $\M{U}$ at the beginning of the computation and the same number of elements of $\M{V}$ at the end of the computation. 
+The algorithm uses a $p_1\times p_2$ grid of processors. It combines the 1D and 3D algorithms by performing the 3D algorithm using $p_1$ processors across each of the $p_2$ slices of processors. Each set of $p_1$ processors works with the full symmetric tensor and the matrices of dimensions $n\times R/p_2$. When $p_2=1$, it exactly reduces to the 3D algorithm. The distribution of the symmetric tensor must be compatible with the 3D tetrahedral block distribution, and the distribution of the matrices must be in row blocks according to the symmetric tensor distribution. Similar to the 3D algorithm, each processor works with approximately $\frac{n^3}{6p_1}$ elements. These elements are distributed evenly among $p_2$ processors at the beginning of the computation. Thus, each processor has approximately $\frac{n^3/(6p_1)}{p_2} = \frac{n^3}{6P}$ elements of the symmetric tensor at the beginning. Each $n\times (R/p_2)$ portion of the matrices is distributed across $p_1$ processors according to \Cref{sec:3d:assignment:matrices} such that we do not need to communicate the symmetric tensor among these processors. Thus, each processor has $\frac{nR/p_2}{p_1} = \frac{nR}{P}$ elements of $\M{U}$ at the beginning of the computation and the same number of elements of $\M{V}$ at the end of the computation. 
 
 
 
@@ -1219,7 +1184,7 @@ The algorithm uses a $p_1\times p_2$ grid of processors. It combines the 1D and 
 	\end{algorithmic}
 \end{algorithm}
 
-Each processor performs an \Call{All-Gather}{} in \Cref{line:4Dmttkrp:all-gather} among $p_2$ processors to obtain the required number of tensor elements. After that, the 3D algorithm is called on $p_2$ sets of $p_1$ processors. Each $n\times R/p_2$ portion of the output matrix $\M{V}$ is distributed evenly among $p_1$ processors. 
+Each processor performs an \Call{All-Gather}{} in \Cref{line:4Dmttkrp:all-gather} among $p_2$ processors to obtain the required number of tensor elements. After that, the 3D algorithm is called on $p_2$ sets of $p_1$ processors. Each $n\times (R/p_2)$ portion of the output matrix $\M{V}$ is distributed evenly among $p_1$ processors. 
 
 
 \subsubsection{Computational and Communication Cost Analysis}
@@ -1236,7 +1201,7 @@ Thus the total communication cost of \Cref{alg:4Dmttkrp} in leading order terms 
 
 \subsubsection{Communication Optimality of \Cref{alg:4Dmttkrp}}
 \label{sec:algorithms:4d:commoptimality}
-When $(1\leq R \leq \frac{(n-1)(n-2)}{2^3}  \text {and } P > \frac{n(n-1)(n-2)}{(2^3 R)^{3/2}})$ or $(\frac{(n-1)(n-2)}{2^3} \leq R \leq n^2 \text{ and } P > \frac{2^3nR}{((n-1)(n-2))^{3/2}})$, the 4D algorithm, \Cref{alg:4Dmttkrp}, is optimal. To determine the optimal values of $p_1$ and $p_2$, the communication costs for each matrix and the tensor should match the corresponding lower bound terms. 
+When $\left(1\leq R \leq \frac{(n-1)(n-2)}{2^3}  \text {and } P > \frac{n(n-1)(n-2)}{(2^3 R)^{3/2}}\right)$ or $\left(\frac{(n-1)(n-2)}{2^3} \leq R \leq n^2 \text{ and } P > \frac{2^3nR}{((n-1)(n-2))^{3/2}}\right)$, the 4D algorithm, \Cref{alg:4Dmttkrp}, is communication optimal. To determine the optimal values of $p_1$ and $p_2$, the communication costs for each matrix and the tensor should match the corresponding lower bound terms. 
 %Bandwidth cost associated with the symmetric tensor in the communication cost expression is $\frac{n^3}{6p_1}$. We set this equal to $\frac{2^{4/5}}{3} \left(\frac{n(n-1)(n-2)R}{P}\right)^{3/5}$ and solve for $p_1$.
 We set $p_1=\left(\frac{n^2}{2^3R}\right)^{3/5}\cdot P^{3/5}$ and $p_2=\left(\frac{2^3R}{n^2}\right)^{3/5}\cdot P^{2/5}$. The bandwidth cost of the algorithm with these values of $p_1$ and $p_2$ simplifies to $\frac{5}{3\cdot2^{1/5}} \left(\frac{n^3R}{P}\right)^{3/5}$, which exactly matches the leading order term of the lower bound.
 
@@ -1252,7 +1217,7 @@ We are interested to generalize our results to $d$-dimensional computations. The
 
 
 
-We focus on \Cref{alg:symmMTTKRP:symmetry} that performs roughly $n^2(n+1)R/2$ ternary multiplications. Each \arraymul requires $2$ elementary multiplications. Furthermore, an addition and often a multiplication are involved with each \arraymul. Therefore, the algorithm needs to perform a total of approximately $2n^3R$ elementary arithmetic operations. We assume that each \arraymul is performed on a single processor, i.e, partial ternary multiplications are not reused across processors. However it is reasonable for an algorithm to relax this assumption and reuse partial results across processors. For example, $\M{X_{(1)}} (\M{U}\odot \M{U})$ can also be obtained by first computing  $\M{U}\odot \M{U}$ and then performing a matrix multiplication of $\M{X_{(1)}}$ and the result. This approach requires a total of approximately $2n^3R$ elementary arithmetic operations. However, by leveraging symmetry, the total number of operations can be reduced by almost half. The minimum data transfer cost of this approach is $\mathcal{O}(n^2R/P)^{2/3}$~\cite{ABGKR22}, which is asymptotically larger than that of our approach. We plan to study such approaches to perform $\M{X_{(1)}} (\M{U}\odot \M{U})$ computation in detail in the future.  
+We focus on \Cref{alg:symmMTTKRP:symmetry} that performs $n^2(n+1)R/2$ ternary multiplications. Each \arraymul requires $2$ elementary multiplications. Furthermore, an addition and often a multiplication are involved with each \arraymul. Therefore, the algorithm needs to perform a total of approximately $2n^3R$ elementary arithmetic operations. We assume that each \arraymul is performed on a single processor, i.e, partial ternary multiplications are not reused across processors. However it is reasonable for an algorithm to relax this assumption and reuse partial results across processors. For example, $\M{X_{(1)}} (\M{U}\odot \M{U})$ can also be obtained by first computing  $\M{U}\odot \M{U}$ and then performing a matrix multiplication of $\M{X_{(1)}}$ and the result. This approach requires a total of approximately $2n^3R$ elementary arithmetic operations. However, by leveraging symmetry, the total number of operations can be reduced by almost half. The minimum data transfer cost of this approach is $\mathcal{O}(n^2R/P)^{2/3}$~\cite{ABGKR22}, which is asymptotically larger than that of our approach. We plan to study such approaches to perform $\M{X_{(1)}} (\M{U}\odot \M{U})$ computation in detail in the future.  
 
 
 %
